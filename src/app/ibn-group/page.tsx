@@ -27,8 +27,13 @@ const IBN_SECTIONS = [
   { id: "activites", title: "Activités", icon: Layers, color: "text-primary", description: "IBN Group intervient sur l'ensemble de la chaîne de valeur numérique : conseil en technologies, implémentation ERP SAP, formation professionnelle, cybersécurité et services de forensic et d'investigation.", details: [ { label: "SAP & ERP", value: "S/4HANA, SAP Business One" }, { label: "Cybersécurité", value: "Protection des systèmes et des données" }, { label: "Formation", value: "SAP, cybersécurité et certification professionnelle" } ] },
   { id: "services", title: "Services technologiques", icon: Terminal, color: "text-emerald-600", description: "Conseil SAP, implémentation, intégration, support et maintenance des environnements SAP, ainsi que la transformation digitale des entreprises et institutions publiques.", details: [ { label: "Business Tech Solutions", value: "Solutions tech sur mesure et implémentation" }, { label: "Digital Transformation", value: "SAP S/4HANA, SAP Business One" }, { label: "Forensic & Risk Advisory", value: "Audit, prévention de la fraude et contrôle interne" } ] },
   { id: "expertises", title: "Expertises", icon: Globe, color: "text-amber-600", description: "Expertise sur les modules SAP S/4HANA, ABAP, FI, MM, SD, SuccessFactors et les domaines fonctionnel, technique, data et cybersécurité.", details: [ { label: "Modules SAP", value: "FI, MM, SD, ABAP, S/4HANA, HCM" }, { label: "Certifications", value: "Préparation aux certifications SAP officielles" }, { label: "Forensique numérique", value: "IICFIP — Digital forensics et AML" } ] },
-  { id: "realisations", title: "Réalisations", icon: Award, color: "text-rose-600", description: "Projets SAP et de transformation digitale menés pour des entreprises et institutions publiques en Afrique, avec un réseau de consultants certifiés.", details: [ { label: "Secteurs", value: "Entreprises privées · Institutions publiques · Gouvernements" }, { label: "Partenariats", value: "IICFIP · Canopus (licences SAP officielles)" } ] },
   { id: "accompagnement", title: "Offres d'accompagnement", icon: Handshake, color: "text-violet-600", description: "Accompagnement sur mesure pour les entreprises et universités dans leurs projets SAP, de la stratégie à l'implémentation, avec support technique de niveau 3 (Tier-3).", details: [ { label: "Modalités", value: "Conseil · Implémentation · Formation · Support" }, { label: "Canaux", value: "Appel de consultation · Devis sur demande" } ] },
+];
+
+const REALISATIONS = [
+  { label: "Secteurs", value: "Entreprises privées · Institutions publiques · Gouvernements" },
+  { label: "Partenariats", value: "IICFIP · Canopus (licences SAP officielles)" },
+  { label: "Réseau", value: "Consultants certifiés en Afrique" },
 ];
 
 const CONTACT = { address: "Bonamoussadi, Douala, Cameroun", phone: "+237 690128588 · +237 672746278", email: "info@ibngroup.cm", website: "ibngroup.cm" };
@@ -57,7 +62,7 @@ export default function IBNGroup() {
               <p className="mb-6 leading-relaxed text-slate-600">Nous intervenons sur les modules SAP FI, CO, MM, SD, ABAP et S/4HANA, avec des certifications officielles et un partenariat avec IICFIP et Canopus pour les licences SAP.</p>
             </div>
             <div className="relative h-72 overflow-hidden rounded-2xl border border-slate-200 shadow-sm">
-              <img src="/images/WhatsApp Image 2026-11-11 at 15.55.54.jpeg" alt="IBN Group" className="h-full w-full object-cover object-top" />
+              <img src="/images/ibn-group-team.jpeg" alt="IBN Group" className="h-full w-full object-cover object-top" />
             </div>
           </div>
         </div>
@@ -79,7 +84,25 @@ export default function IBNGroup() {
         </div>
       </section>
 
-      <section id="accompagnement" className="border-y border-slate-200 bg-surface py-20">
+      <section id="realisations" className="border-y border-slate-200 bg-surface py-20">
+        <div className="mx-auto max-w-7xl px-6 lg:px-8">
+          <div className="mb-12 text-center">
+            <span className="mb-4 inline-flex items-center gap-2 rounded-full bg-rose-100 px-4 py-1.5 text-xs font-semibold text-rose-600"><Award className="h-3.5 w-3.5" />Réalisations</span>
+            <h2 className="text-3xl font-bold text-navy">Projets SAP et transformation digitale</h2>
+            <p className="mx-auto mt-4 max-w-2xl text-slate-600">Des projets menés pour des entreprises et institutions publiques en Afrique, avec un réseau de consultants certifiés.</p>
+          </div>
+          <div className="grid gap-6 md:grid-cols-3">
+            {REALISATIONS.map((item) => (
+              <article key={item.label} className="rounded-2xl border border-slate-200 bg-white p-6 transition-colors hover:border-primary">
+                <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">{item.label}</p>
+                <p className="mt-2 text-sm leading-relaxed text-slate-700">{item.value}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="accompagnement" className="py-20">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <div className="mb-12 text-center"><h2 className="text-3xl font-bold text-navy">Offres d&apos;accompagnement</h2><p className="mt-4 text-slate-600">IBN Group propose des offres d&apos;accompagnement adaptées aux besoins des entreprises et des universités.</p></div>
           <div className="grid gap-6 md:grid-cols-3">

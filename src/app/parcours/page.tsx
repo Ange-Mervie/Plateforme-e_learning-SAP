@@ -72,7 +72,7 @@ function ParcoursContent() {
                             <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-blue-50 text-xs font-bold text-primary">{step.order}</span>
                             <div className="min-w-0 flex-1">
                               <p className="truncate text-sm font-medium text-navy">{stepCourse ? (isFr ? stepCourse.title : stepCourse.titleEn) : step.courseSlug}</p>
-                              {stepCourse ? <p className="text-xs text-slate-500">{stepCourse.durationHours} h · {stepCourse.level}</p> : null}
+                              {stepCourse ? <p className="text-xs text-slate-500">{stepCourse.level}</p> : null}
                             </div>
                           </li>
                         );

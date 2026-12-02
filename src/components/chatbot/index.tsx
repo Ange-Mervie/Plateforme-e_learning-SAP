@@ -1,7 +1,7 @@
 "use client";
 
-import { useState, useRef, useContext } from "react";
-import { MessageCircle, Send, X, Bot } from "lucide-react";
+import { useState, useRef, useContext, useEffect } from "react";
+import { MessageCircle, Send, X, Bot, RotateCcw, Globe } from "lucide-react";
 import { LanguageContext, type Lang, fr, en } from "@/context/language-context";
 
 interface ChatMessage {
@@ -14,6 +14,7 @@ interface ChatMessage {
 export default function Chatbot() {
   const ctx = useContext(LanguageContext);
   const lang: Lang = ctx?.lang ?? "fr";
+  const setLang = ctx?.setLang;
   const dict = lang === "en" ? en : fr;
   const t = (key: string) => {
     const value = key.split(".").reduce<unknown>((acc, part) => {
@@ -24,78 +25,70 @@ export default function Chatbot() {
     }, dict);
     return typeof value === "string" ? value : key;
   };
+
   const [isOpen, setIsOpen] = useState(false);
   const [input, setInput] = useState("");
+  const [isTyping, setIsTyping] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([
-    {
-      id: "1",
-      sender: "bot",
-      text: t("chatbot.welcome"),
-      time: "",
-    },
+    { id: "1", sender: "bot", text: t("chatbot.welcome"), time: "" },
   ]);
   const idRef = useRef(1);
+  const scrollRef = useRef<HTMLDivElement>(null);
 
   const nextId = () => {
     idRef.current += 1;
     return idRef.current.toString();
   };
+  const now = () =>
+    new Date().toLocaleTimeString(lang === "fr" ? "fr-FR" : "en-US", {
+      hour: "2-digit",
+      minute: "2-digit",
+    });
 
-  const now = () => new Date().toLocaleTimeString(lang === "fr" ? "fr-FR" : "en-US", { hour: "2-digit", minute: "2-digit" });
+  useEffect(() => {
+    scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: "smooth" });
+  }, [messages, isTyping]);
 
-  const sendMessage = (e: React.FormEvent) => {
+  const send = async (raw: string) => {
+    const text = raw.trim();
+    if (!text || isTyping) return;
+
+    const userMsg: ChatMessage = { id: nextId(), sender: "user", text, time: now() };
+    const history = messages.map((m) => ({
+      role: m.sender === "user" ? ("user" as const) : ("assistant" as const),
+      content: m.text,
+    }));
+    setMessages((prev) => [...prev, userMsg]);
+    setInput("");
+    setIsTyping(true);
+
+    try {
+      const res = await fetch("/api/chatbot", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: text, history }),
+      });
+      const data = (await res.json()) as { reply?: string };
+      const reply = data.reply || (lang === "en" ? "Sorry, an error occurred." : "Désolé, une erreur est survenue.");
+      setMessages((prev) => [...prev, { id: nextId(), sender: "bot", text: reply, time: now() }]);
+    } catch {
+      const reply = lang === "en" ? "Connection error. Please retry." : "Erreur de connexion. Veuillez réessayer.";
+      setMessages((prev) => [...prev, { id: nextId(), sender: "bot", text: reply, time: now() }]);
+    } finally {
+      setIsTyping(false);
+    }
+  };
+
+  const onSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!input.trim()) return;
-
-    const userMsg: ChatMessage = {
-      id: nextId(),
-      sender: "user",
-      text: input.trim(),
-      time: now(),
-    };
-
-    setMessages((prev) => [...prev, userMsg]);
-    setInput("");
-
-    setTimeout(() => {
-      const reply = getBotResponse(input.trim(), lang);
-      setMessages((prev) => [
-        ...prev,
-        {
-          id: nextId(),
-          sender: "bot",
-          text: reply,
-          time: now(),
-        },
-      ]);
-    }, 800);
+    void send(input);
   };
 
-  const handleQuick = (q: string) => {
-    setInput(q);
-    const userMsg: ChatMessage = {
-      id: nextId(),
-      sender: "user",
-      text: q,
-      time: now(),
-    };
-    setMessages((prev) => [...prev, userMsg]);
+  const reset = () => {
+    setMessages([{ id: nextId(), sender: "bot", text: t("chatbot.welcome"), time: "" }]);
+    setIsTyping(false);
     setInput("");
-    setTimeout(() => {
-      const reply = getBotResponse(q, lang);
-      setMessages((prev) => [
-        ...prev,
-        {
-          id: nextId(),
-          sender: "bot",
-          text: reply,
-          time: now(),
-        },
-      ]);
-    }, 800);
   };
-
-  const toggle = () => setIsOpen((prev) => !prev);
 
   const quickQuestions = [
     t("chatbot.quick1"),
@@ -106,189 +99,129 @@ export default function Chatbot() {
   ];
 
   return (
-    <div className="fixed bottom-6 right-6 z-50">
-      {/* Floating button */}
-      <button
-        onClick={toggle}
-        className="relative h-14 w-14 rounded-full bg-primary text-white flex items-center justify-center shadow-xl hover:bg-primary-dark transition-all focus:outline-none"
-        aria-label={t("chatbot.ariaLabel")}
-      >
-        <div className={`absolute inset-0 rounded-full border-2 border-primary/30 animate-ping`}></div>
-        <MessageCircle className="h-7 w-7" />
-        {!isOpen && (
-          <span className="absolute -right-2 -top-2 h-5 w-5 rounded-full bg-emerald-500 text-white text-[10px] font-bold flex items-center justify-center">
-            NEW
-          </span>
-        )}
-      </button>
-
-      {/* Chat panel */}
+    <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-2">
       {isOpen && (
-        <div className="relative z-50 flex flex-col h-[420px] w-[340px] rounded-2xl border border-slate-200 bg-white shadow-2xl overflow-hidden">
+        <div className="flex flex-col h-[460px] w-[350px] max-w-[calc(100vw-2rem)] rounded-2xl border border-slate-200 bg-white shadow-2xl overflow-hidden">
           {/* Header */}
-          <div className="flex items-center justify-between px-3 py-2 bg-navy text-white">
+          <div className="flex items-center justify-between px-3 py-2.5 bg-slate-800 text-white">
             <div className="flex items-center gap-2">
-              <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-primary/20 text-emerald-300">
-                <Bot className="h-3.5 w-3.5" />
+              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-700 text-emerald-300">
+                <Bot className="h-4 w-4" />
               </div>
               <div>
-                <h3 className="text-xs font-bold">{t("chatbot.title")}</h3>
-                <p className="text-[10px] text-emerald-100">{t("chatbot.subtitle")}</p>
+                <h3 className="text-xs font-bold leading-tight">{t("chatbot.title")}</h3>
+                <p className="text-[10px] text-emerald-300">{t("chatbot.subtitle")}</p>
               </div>
             </div>
-            <button
-              onClick={toggle}
-              className="rounded-md p-1 text-white/70 hover:bg-white/20 transition-colors"
-              aria-label={t("chatbot.close")}
-            >
-              <X className="h-3.5 w-3.5" />
-            </button>
+            <div className="flex items-center gap-1">
+              <button
+                onClick={() => setLang?.(lang === "fr" ? "en" : "fr")}
+                className="rounded-md p-1 text-white/70 hover:bg-white/20 transition-colors"
+                aria-label={t("chatbot.langLabel")}
+                title={t("chatbot.langLabel")}
+              >
+                <Globe className="h-4 w-4" />
+              </button>
+              <button
+                onClick={reset}
+                className="rounded-md p-1 text-white/70 hover:bg-white/20 transition-colors"
+                aria-label={t("chatbot.newConversation")}
+                title={t("chatbot.newConversation")}
+              >
+                <RotateCcw className="h-4 w-4" />
+              </button>
+              <button
+                onClick={() => setIsOpen(false)}
+                className="rounded-md p-1 text-white/70 hover:bg-white/20 transition-colors"
+                aria-label={t("chatbot.close")}
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
           </div>
 
           {/* Messages */}
-          <div className="flex-1 overflow-y-auto p-3 space-y-3">
+          <div ref={scrollRef} className="flex-1 overflow-y-auto p-3 space-y-3 bg-slate-50">
             {messages.map((msg) => (
-              <div
-                key={msg.id}
-                className={`flex ${msg.sender === "user" ? "justify-end" : "justify-start"}`}
-              >
+              <div key={msg.id} className={`flex ${msg.sender === "user" ? "justify-end" : "justify-start"}`}>
                 <div
-                  className={`max-w-[85%] rounded-xl p-2.5 text-xs leading-relaxed shadow-sm ${
+                  className={`max-w-[85%] rounded-xl p-2.5 text-xs leading-relaxed shadow-sm whitespace-pre-wrap ${
                     msg.sender === "user"
-                      ? "bg-primary text-white rounded-br-sm"
-                      : "bg-surface text-navy border border-slate-200 rounded-bl-sm"
+                      ? "bg-slate-800 text-white rounded-br-sm"
+                      : "bg-white text-slate-700 border border-slate-200 rounded-bl-sm"
                   }`}
                 >
                   <p>{msg.text}</p>
-                  <span className={`mt-1 block text-[9px] ${
-                    msg.sender === "user" ? "text-emerald-100" : "text-slate-400"
-                  }`}>{msg.time}</span>
+                  {msg.time && (
+                    <span className={`mt-1 block text-[9px] ${msg.sender === "user" ? "text-slate-300" : "text-slate-400"}`}>
+                      {msg.time}
+                    </span>
+                  )}
                 </div>
               </div>
             ))}
-            <div className="h-6" />
+            {isTyping && (
+              <div className="flex justify-start">
+                <div className="rounded-xl rounded-bl-sm border border-slate-200 bg-white px-3 py-2 shadow-sm">
+                  <span className="flex gap-1">
+                    <span className="h-1.5 w-1.5 rounded-full bg-slate-400 animate-bounce" style={{ animationDelay: "0ms" }} />
+                    <span className="h-1.5 w-1.5 rounded-full bg-slate-400 animate-bounce" style={{ animationDelay: "150ms" }} />
+                    <span className="h-1.5 w-1.5 rounded-full bg-slate-400 animate-bounce" style={{ animationDelay: "300ms" }} />
+                  </span>
+                </div>
+              </div>
+            )}
           </div>
 
-          {/* Quick actions - vertical compact */}
+          {/* Quick actions + input */}
           <div className="px-3 py-2 border-t border-slate-100 bg-white">
-            <div className="flex flex-col gap-1.5 mb-2">
+            <div className="flex flex-col gap-1.5 mb-2 max-h-28 overflow-y-auto">
               {quickQuestions.map((q, idx) => (
                 <button
                   key={idx}
-                  onClick={() => handleQuick(q)}
-                  className="w-full rounded-md border border-slate-200 bg-surface px-2 py-1.5 text-left text-[11px] text-navy hover:bg-primary hover:text-white transition-colors"
+                  onClick={() => void send(q)}
+                  className="w-full rounded-md border border-slate-200 bg-slate-50 px-2 py-1.5 text-left text-[11px] text-slate-700 hover:bg-slate-800 hover:text-white transition-colors"
                 >
                   {q}
                 </button>
               ))}
             </div>
 
-            {/* Input */}
-            <form onSubmit={sendMessage} className="flex items-center gap-2">
+            <form onSubmit={onSubmit} className="flex items-center gap-2">
               <input
                 type="text"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 placeholder={t("chatbot.placeholder")}
-                className="flex-1 h-9 rounded-md border border-slate-200 bg-white px-2.5 text-[11px] text-navy outline-none focus:ring-2 focus:ring-primary"
+                className="flex-1 h-9 rounded-md border border-slate-200 bg-white px-2.5 text-[11px] text-slate-800 outline-none focus:ring-2 focus:ring-slate-400"
               />
               <button
                 type="submit"
-                disabled={!input.trim()}
-                className="rounded-md bg-primary px-2 text-[11px] text-white font-semibold hover:bg-primary-dark transition-colors disabled:opacity-40"
+                disabled={!input.trim() || isTyping}
+                className="rounded-md bg-slate-800 px-2.5 py-2 text-[11px] text-white font-semibold hover:bg-slate-700 transition-colors disabled:opacity-40"
               >
                 <Send className="h-3.5 w-3.5" />
               </button>
             </form>
+
+            <a
+              href="/contact"
+              className="mt-2 block text-center text-[10px] font-medium text-slate-500 hover:text-slate-800 underline"
+            >
+              {t("chatbot.handoff")}
+            </a>
           </div>
         </div>
       )}
+
+      {/* Floating button */}
+      <button
+        onClick={() => setIsOpen((prev) => !prev)}
+        className="relative h-14 w-14 rounded-full bg-slate-800 text-white flex items-center justify-center shadow-xl hover:bg-slate-700 transition-all focus:outline-none"
+        aria-label={t("chatbot.ariaLabel")}
+      >
+        <MessageCircle className="h-7 w-7" />
+      </button>
     </div>
   );
-}
-
-function getBotResponse(userText: string, lang: Lang): string {
-  const text = userText.toLowerCase();
-  const responses: Record<string, string[]> = {
-    connexion: lang === "fr"
-      ? [
-          "Pour vous connecter, rendez-vous sur la page /connexion avec votre email et mot de passe. En cas d'oubli, utilisez le lien « Mot de passe oublié ».",
-          "Si votre compte est bloqué, contactez le support technique via la messagerie.",
-        ]
-      : [
-          "To log in, go to the /login page with your email and password. If you forgot it, use the « Forgot password » link.",
-          "If your account is blocked, contact technical support via the messaging system.",
-        ],
-    abonnement: lang === "fr"
-      ? [
-          "L'abonnement est requis pour accéder aux cours protégés, aux évaluations et aux attestations. Vous pouvez souscrire depuis la page /paiement.",
-          "Les statuts d'abonnement : en attente, actif, expiré, annulé, échec de paiement.",
-        ]
-      : [
-          "To start a training program, contact a trainer through the request form. Our team will guide you through your learning path.",
-          "You can track your request progress from your dedicated space.",
-        ],
-    cours: lang === "fr"
-      ? [
-          "Les cours sont accessibles depuis le catalogue (/catalogue). Chaque formation comporte des modules, chapitres et leçons avec suivi de progression.",
-          "Les contenus protégés nécessitent un abonnement actif et payé.",
-        ]
-      : [
-          "Courses are accessible from the catalog (/catalog). Each training includes modules, chapters and lessons with progress tracking.",
-          "To access a complete learning path, contact a certified IBN Group trainer.",
-        ],
-    examen: lang === "fr"
-      ? [
-          "Les évaluations se passent dans l'onglet évaluation de chaque formation. Seuil de réussite : 70%.",
-          "Les examens blancs sont accessibles gratuitement depuis la page Certifications.",
-        ]
-      : [
-          "Assessments take place in the assessment tab of each training. Passing threshold: 70%.",
-          "Mock exams are available for free from the Certifications page.",
-        ],
-    attestation: lang === "fr"
-      ? [
-          "L'attestation est délivrée après validation de l'évaluation finale, du projet final et de la soutenance.",
-          "Téléchargez votre attestation depuis votre espace apprenant, onglet « Mes attestations ».",
-        ]
-      : [
-          "The certificate is issued after validation of the final assessment, final project and defense.",
-          "Download your certificate from your learner space, tab « My certificates ».",
-        ],
-    projet: lang === "fr"
-      ? [
-          "Le projet final est obligatoire pour valider votre parcours. Soumettez-le depuis votre espace apprenant.",
-          "Un formateur évaluera votre projet et organisera votre soutenance.",
-        ]
-      : [
-          "The final project is mandatory to validate your path. Submit it from your learner space.",
-          "A trainer will evaluate your project and organize your defense.",
-        ],
-    support: lang === "fr"
-      ? [
-          "Pour toute difficulté technique, utilisez la messagerie pour contacter un formateur ou le support technique.",
-          "Le support est disponible pour les problèmes de connexion, SAP GUI Labs et accès aux contenus.",
-        ]
-      : [
-          "For any technical difficulty, use the messaging system to contact a trainer or technical support.",
-          "Support is available for connection issues, SAP GUI Labs and content access.",
-        ],
-  };
-
-  for (const [key, list] of Object.entries(responses)) {
-    if (text.includes(key)) {
-      return list[Math.floor(Math.random() * list.length)];
-    }
-  }
-
-  const defaults = lang === "fr"
-    ? [
-        "Je suis votre assistant SAP Learning Academy. Comment puis-je vous aider aujourd'hui ?",
-        "Posez-moi une question sur la plateforme, les cours SAP ou votre abonnement.",
-      ]
-    : [
-        "I am your SAP Learning Academy assistant. How can I help you today?",
-        "Ask me a question about the platform, SAP courses or your subscription.",
-      ];
-  return defaults[Math.floor(Math.random() * defaults.length)];
 }

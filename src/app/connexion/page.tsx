@@ -70,18 +70,10 @@ export default function Connexion() {
           </div>
         </div>
 
-        <div>
-          <div className="flex items-center justify-between">
+          <div>
             <label htmlFor="password" className="block text-xs font-semibold tracking-normal text-navy">
               {t("connexion.password")}
             </label>
-            <Link
-              href="/mot-de-passe-oublie"
-              className="text-xs font-semibold text-primary hover:text-primary-dark"
-            >
-              {t("connexion.forgotPassword")}
-            </Link>
-          </div>
           <div className="relative mt-1">
             <Lock className="absolute left-3 top-3 h-4 w-4 text-slate-400" />
             <input

@@ -203,7 +203,7 @@ function AttestationContent() {
             <div className="inline-block rounded-2xl bg-surface px-6 py-3 border border-slate-200">
               <p className="text-lg font-bold text-navy">{course.title}</p>
               <p className="text-xs font-semibold text-slate-500">
-                Spécialité SAP {course.module} · {course.durationHours} heures certifiées · Niveau {course.level}
+                Spécialité SAP {course.module}
               </p>
             </div>
           </div>

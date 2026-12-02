@@ -99,9 +99,6 @@ export default function MesFormations() {
                       <span className="rounded-lg bg-navy px-3 py-1 text-xs font-bold text-white shadow-sm">
                         SAP {course.module}
                       </span>
-                      <span className="text-xs font-semibold text-slate-500 capitalize">
-                        {course.level}
-                      </span>
                     </div>
 
                     <h3 className="mt-4 text-lg font-bold text-navy hover:text-primary transition-colors">
@@ -128,7 +125,7 @@ export default function MesFormations() {
                   <div className="mt-6 border-t border-slate-100 pt-4 flex items-center justify-between">
                     <span className="flex items-center gap-1 text-xs text-slate-400">
                       <Clock className="h-3.5 w-3.5" />
-                      {course.durationHours} h · {totalLessons} leçons
+                      {totalLessons} leçons
                     </span>
 
                     <Link
