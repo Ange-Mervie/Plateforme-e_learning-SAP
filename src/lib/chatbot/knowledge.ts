@@ -255,3 +255,110 @@ export function retrieveKnowledge(query: string, lang: Lang, limit = 3): Retriev
 export function entryText(entry: KnowledgeEntry, lang: Lang): string {
   return lang === "en" ? entry.en : entry.fr;
 }
+
+const DEFAULT_SUGGESTIONS: Record<Lang, string[]> = {
+  fr: [
+    "Je veux apprendre SAP.",
+    "Je veux apprendre Odoo.",
+    "Quelle formation me conseillez-vous ?",
+    "Je souhaite contacter un formateur.",
+  ],
+  en: [
+    "I want to learn SAP.",
+    "I want to learn Odoo.",
+    "Which training do you recommend?",
+    "I'd like to contact a trainer.",
+  ],
+};
+
+const SUGGESTIONS: Record<string, Record<Lang, string[]>> = {
+  "elevate-presentation": {
+    fr: ["Je veux apprendre SAP.", "Je veux apprendre Odoo.", "Quelles sont les dernières actualités SAP ?"],
+    en: ["I want to learn SAP.", "I want to learn Odoo.", "What are the latest SAP news?"],
+  },
+  "sap-intro": {
+    fr: ["Je veux découvrir SAP FI.", "Je veux découvrir SAP MM.", "Je souhaite devenir développeur ABAP.", "Je veux apprendre SAP BASIS."],
+    en: ["I want to discover SAP FI.", "I want to discover SAP MM.", "I want to become an ABAP developer.", "I want to learn SAP BASIS."],
+  },
+  "sap-fi-co": {
+    fr: ["Je veux découvrir SAP MM.", "Quelle formation me conseillez-vous ?", "Je souhaite contacter un formateur."],
+    en: ["I want to discover SAP MM.", "Which training do you recommend?", "I'd like to contact a trainer."],
+  },
+  "sap-mm-sd-pp": {
+    fr: ["Je veux découvrir SAP SD.", "Je veux découvrir SAP FI.", "Quelle formation me conseillez-vous ?"],
+    en: ["I want to discover SAP SD.", "I want to discover SAP FI.", "Which training do you recommend?"],
+  },
+  "sap-abap": {
+    fr: ["Je veux préparer un examen blanc.", "Je souhaite contacter un formateur.", "Quelles sont les dernières actualités SAP ?"],
+    en: ["I want to prepare a mock exam.", "I'd like to contact a trainer.", "What are the latest SAP news?"],
+  },
+  "sap-basis": {
+    fr: ["Je veux découvrir SAP ABAP.", "Je souhaite contacter un formateur.", "Quelles sont les dernières actualités SAP ?"],
+    en: ["I want to discover SAP ABAP.", "I'd like to contact a trainer.", "What are the latest SAP news?"],
+  },
+  "sap-s4hana": {
+    fr: ["Je veux découvrir SAP Fiori.", "Je veux préparer un examen blanc.", "Quelles sont les dernières actualités SAP ?"],
+    en: ["I want to discover SAP Fiori.", "I want to prepare a mock exam.", "What are the latest SAP news?"],
+  },
+  "sap-data": {
+    fr: ["Je veux découvrir SAP Analytics Cloud.", "Je souhaite contacter un formateur.", "Je représente une entreprise et je souhaite former mon équipe."],
+    en: ["I want to discover SAP Analytics Cloud.", "I'd like to contact a trainer.", "I represent a company and want to train my team."],
+  },
+  "odoo-intro": {
+    fr: ["Je veux découvrir Odoo Comptabilité.", "Je veux découvrir Odoo Ventes & Achats.", "Je veux apprendre Odoo Technique.", "Quelles sont les nouveautés Odoo ?"],
+    en: ["I want to discover Odoo Accounting.", "I want to discover Odoo Sales & Purchase.", "I want to learn Odoo Technical.", "What are the latest Odoo news?"],
+  },
+  "odoo-functional": {
+    fr: ["Je veux découvrir Odoo Technique.", "Quelle formation me conseillez-vous ?", "Je souhaite contacter un formateur."],
+    en: ["I want to discover Odoo Technical.", "Which training do you recommend?", "I'd like to contact a trainer."],
+  },
+  "odoo-technical": {
+    fr: ["Je veux découvrir Odoo Comptabilité.", "Je veux préparer un examen blanc.", "Quelles sont les nouveautés Odoo ?"],
+    en: ["I want to discover Odoo Accounting.", "I want to prepare a mock exam.", "What are the latest Odoo news?"],
+  },
+  "formations-catalog": {
+    fr: ["Je veux découvrir SAP FI.", "Je veux découvrir Odoo Comptabilité.", "Quelle formation me conseillez-vous ?"],
+    en: ["I want to discover SAP FI.", "I want to discover Odoo Accounting.", "Which training do you recommend?"],
+  },
+  parcours: {
+    fr: ["Je veux apprendre SAP.", "Je veux apprendre Odoo.", "Je souhaite contacter un formateur."],
+    en: ["I want to learn SAP.", "I want to learn Odoo.", "I'd like to contact a trainer."],
+  },
+  formateurs: {
+    fr: ["Je veux préparer un examen blanc.", "Quelle formation me conseillez-vous ?", "Je représente une entreprise et je souhaite former mon équipe."],
+    en: ["I want to prepare a mock exam.", "Which training do you recommend?", "I represent a company and want to train my team."],
+  },
+  certifications: {
+    fr: ["Je veux préparer un examen blanc.", "Quelle formation me conseillez-vous ?", "Je souhaite contacter un formateur."],
+    en: ["I want to prepare a mock exam.", "Which training do you recommend?", "I'd like to contact a trainer."],
+  },
+  "examens-blancs": {
+    fr: ["Je veux découvrir SAP FI.", "Je veux découvrir Odoo Comptabilité.", "Je souhaite contacter un formateur."],
+    en: ["I want to discover SAP FI.", "I want to discover Odoo Accounting.", "I'd like to contact a trainer."],
+  },
+  "demande-formation": {
+    fr: ["Je souhaite contacter un formateur.", "Quelle formation me conseillez-vous ?", "Je représente une entreprise et je souhaite former mon équipe."],
+    en: ["I'd like to contact a trainer.", "Which training do you recommend?", "I represent a company and want to train my team."],
+  },
+  entreprise: {
+    fr: ["Je veux former mon équipe à SAP.", "Je veux former mon équipe à Odoo.", "Je souhaite contacter un formateur."],
+    en: ["I want to train my team on SAP.", "I want to train my team on Odoo.", "I'd like to contact a trainer."],
+  },
+  actualites: {
+    fr: ["Quelles sont les nouveautés Odoo ?", "Je veux découvrir SAP Business AI.", "Je souhaite contacter un formateur."],
+    en: ["What are the latest Odoo news?", "I want to discover SAP Business AI.", "I'd like to contact a trainer."],
+  },
+  support: {
+    fr: ["Je souhaite contacter un formateur.", "Je veux préparer un examen blanc.", "Quelle formation me conseillez-vous ?"],
+    en: ["I'd like to contact a trainer.", "I want to prepare a mock exam.", "Which training do you recommend?"],
+  },
+  prix: {
+    fr: ["Je souhaite contacter un formateur.", "Quelle formation me conseillez-vous ?", "Je représente une entreprise et je souhaite former mon équipe."],
+    en: ["I'd like to contact a trainer.", "Which training do you recommend?", "I represent a company and want to train my team."],
+  },
+};
+
+export function getSuggestions(entryId: string | undefined, lang: Lang): string[] {
+  if (entryId && SUGGESTIONS[entryId]) return SUGGESTIONS[entryId][lang];
+  return DEFAULT_SUGGESTIONS[lang];
+}

@@ -29,6 +29,13 @@ export default function Chatbot() {
   const [isOpen, setIsOpen] = useState(false);
   const [input, setInput] = useState("");
   const [isTyping, setIsTyping] = useState(false);
+  const [suggestions, setSuggestions] = useState<string[]>([
+    t("chatbot.quick1"),
+    t("chatbot.quick2"),
+    t("chatbot.quick3"),
+    t("chatbot.quick4"),
+    t("chatbot.quick5"),
+  ]);
   const [messages, setMessages] = useState<ChatMessage[]>([
     { id: "1", sender: "bot", text: t("chatbot.welcome"), time: "" },
   ]);
@@ -49,6 +56,17 @@ export default function Chatbot() {
     scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: "smooth" });
   }, [messages, isTyping]);
 
+  useEffect(() => {
+    setSuggestions([
+      t("chatbot.quick1"),
+      t("chatbot.quick2"),
+      t("chatbot.quick3"),
+      t("chatbot.quick4"),
+      t("chatbot.quick5"),
+    ]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [lang]);
+
   const send = async (raw: string) => {
     const text = raw.trim();
     if (!text || isTyping) return;
@@ -68,9 +86,12 @@ export default function Chatbot() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ message: text, history }),
       });
-      const data = (await res.json()) as { reply?: string };
+      const data = (await res.json()) as { reply?: string; suggestions?: string[] };
       const reply = data.reply || (lang === "en" ? "Sorry, an error occurred." : "Désolé, une erreur est survenue.");
       setMessages((prev) => [...prev, { id: nextId(), sender: "bot", text: reply, time: now() }]);
+      if (Array.isArray(data.suggestions) && data.suggestions.length > 0) {
+        setSuggestions(data.suggestions);
+      }
     } catch {
       const reply = lang === "en" ? "Connection error. Please retry." : "Erreur de connexion. Veuillez réessayer.";
       setMessages((prev) => [...prev, { id: nextId(), sender: "bot", text: reply, time: now() }]);
@@ -88,15 +109,14 @@ export default function Chatbot() {
     setMessages([{ id: nextId(), sender: "bot", text: t("chatbot.welcome"), time: "" }]);
     setIsTyping(false);
     setInput("");
+    setSuggestions([
+      t("chatbot.quick1"),
+      t("chatbot.quick2"),
+      t("chatbot.quick3"),
+      t("chatbot.quick4"),
+      t("chatbot.quick5"),
+    ]);
   };
-
-  const quickQuestions = [
-    t("chatbot.quick1"),
-    t("chatbot.quick2"),
-    t("chatbot.quick3"),
-    t("chatbot.quick4"),
-    t("chatbot.quick5"),
-  ];
 
   return (
     <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-2">
@@ -176,7 +196,7 @@ export default function Chatbot() {
           {/* Quick actions + input */}
           <div className="px-3 py-2 border-t border-slate-100 bg-white">
             <div className="flex flex-col gap-1.5 mb-2 max-h-28 overflow-y-auto">
-              {quickQuestions.map((q, idx) => (
+              {suggestions.map((q, idx) => (
                 <button
                   key={idx}
                   onClick={() => void send(q)}

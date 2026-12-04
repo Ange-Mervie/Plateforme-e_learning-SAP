@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { retrieveKnowledge, entryText, KNOWLEDGE, type Lang } from "@/lib/chatbot/knowledge";
+import { retrieveKnowledge, entryText, KNOWLEDGE, getSuggestions, type Lang } from "@/lib/chatbot/knowledge";
 import { generateReply, type LlmMessage } from "@/lib/chatbot/llm";
 import { formatNews } from "@/lib/chatbot/news";
 
@@ -66,8 +66,10 @@ export async function POST(req: Request) {
 
     const llm = await generateReply([...history, { role: "user", content: message }], context + (newsBlock ? "\n\n" + newsBlock : ""), lang);
 
+    const suggestions = getSuggestions(results[0]?.entry.id, lang);
+
     if (llm.usedLlm && llm.reply) {
-      return NextResponse.json({ reply: llm.reply, lang, usedLlm: true });
+      return NextResponse.json({ reply: llm.reply, lang, usedLlm: true, suggestions });
     }
 
     // Fallback base de connaissances
@@ -89,7 +91,7 @@ export async function POST(req: Request) {
           : "Je n'ai pas cette information dans ma base de connaissances et je ne vais pas inventer de réponse. Vous pouvez contacter l'équipe IBN Group à info@ibngroup.cm · +237 690128588, ou utiliser le formulaire de contact (/contact).";
     }
 
-    return NextResponse.json({ reply, lang, usedLlm: false });
+    return NextResponse.json({ reply, lang, usedLlm: false, suggestions });
   } catch {
     return NextResponse.json(
       { reply: "Erreur serveur. Réessayez. / Server error. Please retry." },
