@@ -6,8 +6,6 @@ const COURSES = [
     code: "ABAP",
     slug: "abap-fondamentaux",
     title: "SAP ABAP : fondamentaux",
-    level: "Débutant",
-    duration: "8 h",
   },
 ];
 
@@ -33,9 +31,6 @@ export default function Recommended() {
             <div>
               <span className="text-xs font-bold text-primary">SAP {course.code}</span>
               <h3 className="mt-1 text-sm font-bold text-navy">{course.title}</h3>
-              <p className="mt-1 text-xs text-slate-500">
-                {course.level} · {course.duration}
-              </p>
             </div>
             <Link
               href={`/formation/${course.slug}`}

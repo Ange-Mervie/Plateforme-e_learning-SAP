@@ -57,9 +57,6 @@ async function FormationContent({ params }: Props) {
                 <span className="rounded-lg bg-primary px-3 py-1 text-xs font-semibold tracking-normal text-white">
                   SAP {currentCourse.module}
                 </span>
-                <span className="rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-blue-100">
-                  Niveau : {currentCourse.level}
-                </span>
                 <span className="rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-blue-100 flex items-center gap-1">
                   <Globe className="h-3 w-3" />
                   {currentCourse.languages.join(" / ").toUpperCase()}
@@ -75,13 +72,6 @@ async function FormationContent({ params }: Props) {
               </p>
 
               <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4 border-t border-white/10 pt-6">
-                <div>
-                  <p className="text-xs text-blue-300">Durée estimée</p>
-                  <p className="mt-1 flex items-center gap-1 text-base font-bold text-white">
-                    <Clock className="h-4 w-4 text-primary" />
-                    {currentCourse.durationHours} heures
-                  </p>
-                </div>
                 <div>
                   <p className="text-xs text-blue-300">Contenu du cours</p>
                   <p className="mt-1 flex items-center gap-1 text-base font-bold text-white">
@@ -262,7 +252,6 @@ async function FormationContent({ params }: Props) {
                   >
                     <div className="flex items-center justify-between">
                       <span className="text-xs font-bold text-primary">SAP {rel.module}</span>
-                      <span className="text-xs text-slate-400">{rel.durationHours} h</span>
                     </div>
                     <p className="mt-1.5 text-sm font-semibold text-navy group-hover:text-primary transition-colors">
                       {rel.title}

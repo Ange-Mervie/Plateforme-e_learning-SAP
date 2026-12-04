@@ -38,12 +38,7 @@ yarn-error.log*
 # persistent user data (do not commit accounts/sessions)
 /data/
 
-# vercel
-.vercel
-
 # typescript
 *.tsbuildinfo
 next-env.d.ts
-.neon
 
-.vercel

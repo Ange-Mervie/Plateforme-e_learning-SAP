@@ -4,10 +4,10 @@ import Link from "next/link";
 import { useLanguage } from "@/context/language-context";
 
 const COURSES = [
-  { code: "FI", title: "SAP FI — Comptabilité générale", description: "Plan comptable, écritures, clôture mensuelle et annuelle, reporting légal.", level: "Intermédiaire", duration: "6 h", rating: "4.8", students: "2,4k" },
-  { code: "MM", title: "SAP MM — Achats et stocks", description: "Demandes d'achat, commandes, réception, factures fournisseurs, gestion des stocks.", level: "Intermédiaire", duration: "5 h", rating: "4.7", students: "1,9k" },
-  { code: "SD", title: "SAP SD — Ventes et distribution", description: "Commandes clients, livraison, facturation, tarification et partenaires.", level: "Intermédiaire", duration: "5 h", rating: "4.8", students: "2,1k" },
-  { code: "ABAP", title: "SAP ABAP — Fondamentaux", description: "Syntaxe, dictionnaire de données, programmes, rapports, exercices de programmation.", level: "Débutant", duration: "8 h", rating: "4.9", students: "1,2k" },
+  { code: "FI", title: "SAP FI — Comptabilité générale", description: "Plan comptable, écritures, clôture mensuelle et annuelle, reporting légal.", rating: "4.8", students: "2,4k" },
+  { code: "MM", title: "SAP MM — Achats et stocks", description: "Demandes d'achat, commandes, réception, factures fournisseurs, gestion des stocks.", rating: "4.7", students: "1,9k" },
+  { code: "SD", title: "SAP SD — Ventes et distribution", description: "Commandes clients, livraison, facturation, tarification et partenaires.", rating: "4.8", students: "2,1k" },
+  { code: "ABAP", title: "SAP ABAP — Fondamentaux", description: "Syntaxe, dictionnaire de données, programmes, rapports, exercices de programmation.", rating: "4.9", students: "1,2k" },
 ];
 
 export default function PopularCourses() {
@@ -35,10 +35,6 @@ export default function PopularCourses() {
                 <h3 className="text-lg font-semibold text-navy">{course.title}</h3>
                 <p className="mt-2 line-clamp-2 text-sm text-slate-600">{course.description}</p>
                 <div className="mt-4 flex items-center gap-3 text-xs text-slate-500">
-                  <span>{course.level}</span>
-                  <span>·</span>
-                  <span>{course.duration}</span>
-                  <span>·</span>
                   <span>{course.students}</span>
                 </div>
                 <div className="mt-4 flex items-center justify-between">

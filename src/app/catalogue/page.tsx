@@ -22,12 +22,6 @@ const LEVEL_OPTIONS = [
   { id: "expert", labelFr: "Expert", labelEn: "Expert" },
 ];
 
-const DURATION_BANDS = [
-  { id: "short", labelFr: "Moins de 6 heures", labelEn: "Under 6 hours", min: 0, max: 6 },
-  { id: "medium", labelFr: "6 à 8 heures", labelEn: "6 to 8 hours", min: 6, max: 8 },
-  { id: "long", labelFr: "Plus de 8 heures", labelEn: "Over 8 hours", min: 8, max: 999 },
-];
-
 export default function Catalogue() {
   return (
     <Suspense fallback={<div className="min-h-screen flex items-center justify-center"><p className="text-slate-500">Chargement...</p></div>}>
@@ -44,7 +38,6 @@ function CatalogueContent() {
   const [query, setQuery] = useState("");
   const [families, setFamilies] = useState<string[]>([]);
   const [levels, setLevels] = useState<string[]>([]);
-  const [duration, setDuration] = useState<string | null>(null);
   const [labIncluded, setLabIncluded] = useState(false);
   const [sort, setSort] = useState<string>("relevance");
 
@@ -57,21 +50,16 @@ function CatalogueContent() {
       if (q && !`${course.title} ${course.titleEn} ${course.summary} ${course.summaryEn} ${course.module}`.toLowerCase().includes(q)) return false;
       if (families.length > 0 && !families.includes(course.family)) return false;
       if (levels.length > 0 && !levels.includes(course.level)) return false;
-      if (duration) {
-        const band = DURATION_BANDS.find((b) => b.id === duration);
-        if (band && (course.durationHours < band.min || course.durationHours > band.max)) return false;
-      }
       if (labIncluded && !course.labIncluded) return false;
       return true;
     });
-    if (sort === "durationDesc") list.sort((a, b) => b.durationHours - a.durationHours);
     return list;
-  }, [query, families, levels, duration, labIncluded, sort, track]);
+  }, [query, families, levels, labIncluded, sort, track]);
 
   const toggleInList = (list: string[], setList: (value: string[]) => void, value: string) => {
     setList(list.includes(value) ? list.filter((item) => item !== value) : [...list, value]);
   };
-  const resetFilters = () => { setQuery(""); setFamilies([]); setLevels([]); setDuration(null); setLabIncluded(false); setSort("relevance"); };
+  const resetFilters = () => { setQuery(""); setFamilies([]); setLevels([]); setLabIncluded(false); setSort("relevance"); };
 
   return (
     <main className="min-h-screen bg-white">
@@ -105,10 +93,6 @@ function CatalogueContent() {
                 <p className="text-xs font-semibold tracking-normal text-navy">{isFr ? "Niveau" : "Level"}</p>
                 <div className="mt-3 space-y-2">{LEVEL_OPTIONS.map((option) => (<label key={option.id} className="flex cursor-pointer items-center gap-2.5 text-xs font-medium text-slate-700"><input type="checkbox" checked={levels.includes(option.id)} onChange={() => toggleInList(levels, setLevels, option.id)} className="h-4 w-4 rounded accent-primary" /><span>{isFr ? option.labelFr : option.labelEn}</span></label>))}</div>
               </div>
-              <div className="border-t border-slate-200 pt-5">
-                <p className="text-xs font-semibold tracking-normal text-navy">{isFr ? "Volume horaire" : "Duration"}</p>
-                <div className="mt-3 space-y-2">{DURATION_BANDS.map((band) => (<label key={band.id} className="flex cursor-pointer items-center gap-2.5 text-xs font-medium text-slate-700"><input type="radio" name="duration" checked={duration === band.id} onChange={() => setDuration(band.id)} className="h-4 w-4 accent-primary" /><span>{isFr ? band.labelFr : band.labelEn}</span></label>))}</div>
-              </div>
               <div className="space-y-2.5 border-t border-slate-200 pt-5">
                 <label className="flex cursor-pointer items-center gap-2.5 text-xs font-medium text-slate-700"><input type="checkbox" checked={labIncluded} onChange={() => setLabIncluded(!labIncluded)} className="h-4 w-4 rounded accent-primary" /><span>{isFr ? "Environnement Lab inclus" : "Lab environment included"}</span></label>
               </div>
@@ -118,7 +102,7 @@ function CatalogueContent() {
           <div>
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
               <div className="relative flex-1"><Search className="absolute left-3.5 top-3 h-4 w-4 text-slate-400" /><input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={isFr ? "Rechercher une formation..." : "Search a course..."} className="h-11 w-full rounded-xl border border-slate-300 pl-10 pr-4 text-sm text-navy shadow-sm outline-none placeholder:text-slate-400 focus:border-primary focus:ring-1 focus:ring-primary" /></div>
-              <div className="flex shrink-0 items-center gap-2"><span className="text-xs font-semibold text-slate-500">{isFr ? "Trier :" : "Sort:"}</span><select value={sort} onChange={(e) => setSort(e.target.value)} className="h-11 rounded-xl border border-slate-300 bg-white px-3 text-xs font-semibold text-navy shadow-sm outline-none focus:border-primary"><option value="relevance">{isFr ? "Pertinence" : "Relevance"}</option><option value="durationDesc">{isFr ? "Durée décroissante" : "Duration desc."}</option></select></div>
+              <div className="flex shrink-0 items-center gap-2"><span className="text-xs font-semibold text-slate-500">{isFr ? "Trier :" : "Sort:"}</span><select value={sort} onChange={(e) => setSort(e.target.value)} className="h-11 rounded-xl border border-slate-300 bg-white px-3 text-xs font-semibold text-navy shadow-sm outline-none focus:border-primary"><option value="relevance">{isFr ? "Pertinence" : "Relevance"}</option></select></div>
             </div>
 
             {filteredCourses.length === 0 ? (
@@ -127,18 +111,11 @@ function CatalogueContent() {
               <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 {filteredCourses.map((course) => (
                   <article key={course.slug} className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
-                    <div className="relative h-36 overflow-hidden bg-slate-100">
-                      <img src={course.image} alt={course.title} className={`${course.track === "odoo" ? "object-contain p-6" : "object-cover"} h-full w-full`} />
-                      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy/80 to-transparent p-3 flex items-center justify-between">
-                        <div className="flex items-center gap-2">
-                          <img src={course.track === "odoo" ? "/images/odoo-logo.svg" : "/images/sap-logo.svg"} alt={course.track === "odoo" ? "Odoo" : "SAP"} className={`h-5 w-auto ${course.track === "odoo" ? "rounded bg-white/90 px-1" : ""}`} />
-                          <span className="text-sm font-bold text-white">{course.module}</span>
-                        </div>
-                        <span className="rounded-full bg-white/20 px-2.5 py-0.5 text-xs font-medium text-white backdrop-blur">{course.durationHours} h</span>
-                      </div>
+                    <div className="relative h-40 overflow-hidden bg-slate-100">
+                      <img src={course.image} alt={course.title} className="h-full w-full object-cover" />
                     </div>
                     <div className="flex flex-1 flex-col p-6">
-                      <div className="flex flex-wrap items-center gap-2"><span className="rounded-full bg-surface px-2.5 py-0.5 text-[11px] font-bold capitalize text-navy">{course.family}</span><span className="rounded-full bg-primary/10 px-2.5 py-0.5 text-[11px] font-bold capitalize text-primary">{course.level}</span></div>
+                      <div className="flex flex-wrap items-center gap-2"><span className="rounded-full bg-surface px-2.5 py-0.5 text-[11px] font-bold capitalize text-navy">{course.family}</span><span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-bold text-slate-600">{course.module}</span></div>
                       <h3 className="mt-3 text-base font-bold text-navy transition-colors group-hover:text-primary">{isFr ? course.title : course.titleEn}</h3>
                       <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-slate-500">{isFr ? course.summary : course.summaryEn}</p>
                       <div className="mt-6 border-t border-slate-100 pt-4">
