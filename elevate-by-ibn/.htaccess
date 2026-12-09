@@ -1,0 +1,14 @@
+﻿<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^catalogue/?$ /pages/catalogue.php [QSA,L]
+    RewriteRule ^parcours/?$ /pages/parcours.php [QSA,L]
+    RewriteRule ^formateurs/?$ /pages/formateurs.php [QSA,L]
+    RewriteRule ^certifications/?$ /pages/certifications.php [QSA,L]
+    RewriteRule ^contact/?$ /pages/contact.php [QSA,L]
+    RewriteRule ^ibn-group/?$ /pages/ibn-group.php [QSA,L]
+    RewriteRule ^accueil/?$ /pages/accueil.php [QSA,L]
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^(.+)$ /index.php [QSA,L]
+</IfModule>
+php_flag display_errors Off
