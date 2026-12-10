@@ -1,14 +1,25 @@
-﻿<IfModule mod_rewrite.c>
+Options -Indexes
+DirectoryIndex index.php
+
+<IfModule mod_rewrite.c>
     RewriteEngine On
-    RewriteRule ^catalogue/?$ /pages/catalogue.php [QSA,L]
-    RewriteRule ^parcours/?$ /pages/parcours.php [QSA,L]
-    RewriteRule ^formateurs/?$ /pages/formateurs.php [QSA,L]
-    RewriteRule ^certifications/?$ /pages/certifications.php [QSA,L]
-    RewriteRule ^contact/?$ /pages/contact.php [QSA,L]
-    RewriteRule ^ibn-group/?$ /pages/ibn-group.php [QSA,L]
-    RewriteRule ^accueil/?$ /pages/accueil.php [QSA,L]
-    RewriteCond %{REQUEST_FILENAME} !-f
-    RewriteCond %{REQUEST_FILENAME} !-d
-    RewriteRule ^(.+)$ /index.php [QSA,L]
+
+    RewriteRule ^api/(?:chatbot|contact)/?$ router.php [L,QSA]
+    RewriteRule ^(?:config|database|includes|pages|api|archive-nextjs|node_modules|\.kilo)(?:/|$) - [F,L]
+    RewriteRule ^(?:\.git|\.env|composer\.(?:json|lock)|package(?:-lock)?\.json|AGENTS\.md) - [F,L]
+
+    RewriteCond %{REQUEST_FILENAME} -f
+    RewriteRule ^ - [L]
+
+    RewriteRule ^ router.php [L,QSA]
 </IfModule>
-php_flag display_errors Off
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+<FilesMatch "\.(?:sql|md|log|env)$">
+    Require all denied
+</FilesMatch>

@@ -1,116 +1,91 @@
-﻿<?php
-require_once __DIR__ . '/../includes/header.php';
-?>
-    <section class="formateurs-hero">
-        <div class="formateurs-hero-overlay"></div>
-        <div class="formateurs-hero-content container">
-            <p class="formateurs-eyebrow"><?php echo h($nav['formateurs'] ?? 'Formateurs'); ?></p>
-            <h1 class="formateurs-title"><?php echo h($L['formateurs']['title']); ?></h1>
-            <p class="formateurs-subtitle"><?php echo h($L['formateurs']['subtitle']); ?></p>
-        </div>
-    </section>
+<?php
+require_once __DIR__ . '/../config/app.php';
+require_once __DIR__ . '/../includes/data.php';
 
-    <section class="container">
-        <div class="trainers-grid">
+$lang = current_lang();
+$isEn = $lang === 'en';
+$track = isset($_GET['track']) && $_GET['track'] === 'odoo' ? 'odoo' : 'sap';
+$pageTitle = $isEn ? 'Our trainers' : 'Nos formateurs';
+$pageDescription = $isEn
+    ? 'Meet the SAP and Odoo trainers who design and deliver ELEVATE By IBN courses.'
+    : 'Découvrez les formateurs SAP et Odoo qui conçoivent et animent les formations ELEVATE By IBN.';
+
+require_once __DIR__ . '/../includes/header.php';
+$trainers = elevate_trainers();
+?>
+<section class="page-hero page-hero-trainers">
+    <div class="container">
+        <nav class="breadcrumb-light" aria-label="Breadcrumb">
+            <a href="/"><?php echo h($nav['home']); ?></a>
+            <span>/</span>
+            <span><?php echo h($L['nav']['formateurs']); ?></span>
+        </nav>
+        <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-end gap-4">
+            <div>
+                <span class="eyebrow eyebrow-light"><?php echo h(elevate_track_label($track, $lang)); ?></span>
+                <h1><?php echo h($L['formateurs']['title']); ?></h1>
+                <p><?php echo h($L['formateurs']['subtitle']); ?></p>
+            </div>
+            <div class="track-switch" role="group" aria-label="<?php echo $isEn ? 'Choose a track' : 'Choisir un parcours'; ?>">
+                <a href="/sap/formateurs" class="<?php echo $track === 'sap' ? 'active' : ''; ?>"><?php echo h($L['nav']['sapTraining']); ?></a>
+                <a href="/odoo/formateurs" class="<?php echo $track === 'odoo' ? 'active' : ''; ?>"><?php echo h($L['nav']['odooTraining']); ?></a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="row g-4">
+            <?php foreach ($trainers as $trainer): ?>
             <?php
-            $trainers = [
-                [
-                    'slug' => 'mr-legima',
-                    'name' => 'Mr. Legima',
-                    'title' => 'Formateur SAP & Odoo',
-                    'photo' => '/assets/images/2.jpg',
-                    'specialties' => ['SAP FI/CO', 'Odoo ComptabilitÃ©', 'ERP'],
-                    'yearsExperience' => null,
-                    'bio' => 'Formateur spÃ©cialisÃ© en solutions ERP, il accompagne les apprenants sur les modules financiers SAP et les applications de comptabilitÃ© Odoo avec une approche pratique orientÃ©e mÃ©tier.',
-                    'bioEn' => 'ERP trainer specializing in SAP financial modules and Odoo accounting applications, supporting learners with a practical, business-oriented approach.',
-                    'courseSlugs' => ['fi-comptabilite-generale', 'odoo-comptabilite'],
-                    'tracks' => ['sap', 'odoo'],
-                ],
-                [
-                    'slug' => 'mr-chami',
-                    'name' => 'Mr. Chami',
-                    'title' => 'Formateur SAP & Odoo',
-                    'photo' => '/assets/images/3.jpg',
-                    'specialties' => ['SAP MM/SD', 'Odoo Ventes & Achats', 'Logistique'],
-                    'yearsExperience' => null,
-                    'bio' => 'Formateur expert en processus logistiques et commerciaux, il intervient sur SAP MM/SD ainsi que sur les applications Odoo Ventes, Achats et Inventaire.',
-                    'bioEn' => 'Trainer expert in logistics and commercial processes, delivering courses on SAP MM/SD as well as Odoo Sales, Purchase, and Inventory apps.',
-                    'courseSlugs' => ['mm-achats-stocks', 'sd-ventes-distribution', 'odoo-ventes-achats'],
-                    'tracks' => ['sap', 'odoo'],
-                ],
-                [
-                    'slug' => 'mr-ivo-babila',
-                    'name' => 'Mr. Ivo Babila',
-                    'title' => 'Formateur SAP & Odoo',
-                    'photo' => '/assets/images/4.jpg',
-                    'specialties' => ['SAP ABAP', 'Odoo Technique', 'IntÃ©gration ERP'],
-                    'yearsExperience' => null,
-                    'bio' => 'Formateur technique SAP et Odoo, il accompagne les apprenants sur le dÃ©veloppement, la personnalisation et l\'intÃ©gration des solutions ERP.',
-                    'bioEn' => 'Technical SAP and Odoo trainer, supporting learners in development, customization, and integration of ERP solutions.',
-                    'courseSlugs' => ['abap-fondamentaux', 'odoo-technique'],
-                    'tracks' => ['sap', 'odoo'],
-                ],
-            ];
-            foreach ($trainers as $trainer):
-            $name = $trainer['name'];
-            $bio = $lang === 'fr' ? $trainer['bio'] : $trainer['bioEn'];
-            $initials = strtoupper(substr(str_replace(' ', '', $name), 0, 2));
+            $trainerTitle = $isEn ? ($trainer['titleEn'] ?? $trainer['title']) : $trainer['title'];
+            $trainerBio = $isEn ? ($trainer['bioEn'] ?? $trainer['bio']) : $trainer['bio'];
+            $trainerCourses = array_values(array_filter(array_map('elevate_course', $trainer['courseSlugs'])));
             ?>
-            <article class="trainer-card card">
-                <div class="trainer-image">
-                    <img src="<?php echo h($trainer['photo']); ?>" alt="<?php echo h($name); ?>">
-                    <span class="trainer-cert">Expert certifiÃ©</span>
-                </div>
-                <div class="trainer-content">
-                    <div class="trainer-header">
-                        <div class="trainer-avatar"><?php echo h($initials); ?></div>
-                        <div class="trainer-info">
-                            <h2><?php echo h($name); ?></h2>
-                            <p class="trainer-role"><?php echo h($trainer['title']); ?></p>
-                            <p class="trainer-org">Cabinet IBN Group</p>
+            <div class="col-lg-4">
+                <article class="trainer-card">
+                    <div class="trainer-photo">
+                        <img src="<?php echo h($trainer['photo']); ?>" alt="<?php echo h($trainer['name']); ?>" loading="lazy">
+                        <span><?php echo $isEn ? 'Trainer · IBN Group' : 'Formateur · IBN Group'; ?></span>
+                    </div>
+                    <div class="trainer-body">
+                        <h2><?php echo h($trainer['name']); ?></h2>
+                        <p class="trainer-role"><?php echo h($trainerTitle); ?></p>
+                        <p><?php echo h($trainerBio); ?></p>
+                        <div class="tag-list">
+                            <?php foreach ($trainer['specialties'] as $specialty): ?>
+                            <span><?php echo h($specialty); ?></span>
+                            <?php endforeach; ?>
+                        </div>
+                        <h3 class="trainer-courses-title"><?php echo $isEn ? 'Courses' : 'Formations'; ?></h3>
+                        <ul class="trainer-course-list">
+                            <?php foreach ($trainerCourses as $course): ?>
+                            <li><a href="/formation/<?php echo h($course['slug']); ?>"><?php echo h(elevate_course_title($course, $lang)); ?></a></li>
+                            <?php endforeach; ?>
+                        </ul>
+                        <div class="d-grid gap-2 mt-3">
+                            <a href="/contact?formateur=<?php echo urlencode($trainer['slug']); ?>" class="btn btn-elevate"><?php echo h($L['formateurs']['contactTrainer']); ?></a>
+                            <a href="/catalogue?track=<?php echo h($track); ?>&trainer=<?php echo urlencode($trainer['slug']); ?>" class="btn btn-elevate-outline"><?php echo h($L['formateurs']['viewCourses']); ?></a>
                         </div>
                     </div>
-                    <div class="trainer-tags">
-                        <?php foreach ($trainer['tracks'] as $track): ?>
-                            <span class="track-tag track-<?php echo h($track); ?>"><?php echo $track === 'sap' ? 'SAP Training' : 'Odoo Training'; ?></span>
-                        <?php endforeach; ?>
-                        <?php foreach ($trainer['specialties'] as $spec): ?>
-                            <span class="specialty-tag"><?php echo h($spec); ?></span>
-                        <?php endforeach; ?>
-                    </div>
-                    <div class="trainer-stats grid-2">
-                        <div class="stat">
-                            <div class="stat-label"><?php echo h($L['formateurs']['experience']); ?></div>
-                            <div class="stat-value"><?php echo $trainer['yearsExperience'] !== null ? h($trainer['yearsExperience'] . ' ' . $L['formateurs']['years']) : 'â€”'; ?></div>
-                        </div>
-                        <div class="stat">
-                            <div class="stat-label"><?php echo h($L['formateurs']['coursesTaught']); ?></div>
-                            <div class="stat-value"><?php echo count($trainer['courseSlugs']); ?> modules</div>
-                        </div>
-                    </div>
-                    <p class="trainer-bio"><?php echo h($bio); ?></p>
-                    <div class="trainer-actions">
-                        <a href="/contact" class="btn btn-primary btn-full">
-                            ðŸ“§ <?php echo $lang === 'fr' ? 'Contacter le formateur' : 'Contact trainer'; ?>
-                        </a>
-                        <a href="/catalogue" class="btn btn-outline btn-full">
-                            <?php echo $lang === 'fr' ? 'Consulter ses cours' : 'View courses'; ?>
-                        </a>
-                    </div>
-                </div>
-            </article>
+                </article>
+            </div>
             <?php endforeach; ?>
         </div>
+    </div>
+</section>
 
-        <div class="trainer-banner card bg-navy text-white text-center">
-            <h2><?php echo $lang === 'fr' ? $L['formateurs']['expertTitle'] : $L['formateurs']['expertTitle']; ?></h2>
-            <p><?php echo $lang === 'fr' ? $L['formateurs']['expertText'] : $L['formateurs']['expertText']; ?></p>
-            <a href="/contact" class="btn btn-outline-white">
-                <?php echo $lang === 'fr' ? $L['formateurs']['proposeCourse'] : $L['formateurs']['proposeCourse']; ?> <span>â†’</span>
-            </a>
+<section class="section section-surface">
+    <div class="container">
+        <div class="cta-band">
+            <div>
+                <h2><?php echo h($L['formateurs']['expertTitle']); ?></h2>
+                <p><?php echo h($L['formateurs']['expertText']); ?></p>
+            </div>
+            <a href="/contact" class="btn btn-elevate btn-lg"><?php echo h($L['formateurs']['proposeCourse']); ?></a>
         </div>
-    </section>
+    </div>
+</section>
 
 <?php require_once __DIR__ . '/../includes/footer.php'; ?>
-
-

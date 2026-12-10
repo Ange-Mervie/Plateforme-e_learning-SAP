@@ -1,207 +1,143 @@
-﻿<?php
-require_once __DIR__ . '/../includes/header.php';
+<?php
+require_once __DIR__ . '/../config/app.php';
+require_once __DIR__ . '/../includes/data.php';
+
+$lang = current_lang();
+$isEn = $lang === 'en';
 $track = isset($_GET['track']) && $_GET['track'] === 'odoo' ? 'odoo' : 'sap';
+$pageTitle = $isEn ? 'Certifications and mock exams' : 'Certifications et examens blancs';
+$pageDescription = $isEn
+    ? 'Prepare SAP and Odoo certifications with free mock exams and a trainer-validated ELEVATE certificate process.'
+    : 'Préparez les certifications SAP et Odoo avec des examens blancs gratuits et un processus d’attestation validé par un formateur.';
+
+require_once __DIR__ . '/../includes/header.php';
+$exams = array_values(array_filter(elevate_exams(), static fn (array $exam): bool => $exam['track'] === $track));
+$certifications = array_values(array_filter(elevate_certifications(), static fn (array $certification): bool => $certification['track'] === $track));
 ?>
-    <section class="certifications-hero">
-        <div class="certifications-hero-overlay"></div>
-        <div class="certifications-hero-content container">
-            <p class="certifications-track"><?php echo $track === 'sap' ? $L['nav']['sapTraining'] : $L['nav']['odooTraining']; ?></p>
-            <h2 class="certifications-title"><?php echo $lang === 'fr' ? 'Certifications & Examens blancs' : 'Certifications & Mock Exams'; ?></h2>
-            <p class="certifications-subtitle"><?php echo $lang === 'fr' ? 'Testez vos connaissances et prÃ©parez votre attestation ELEVATE By IBN.' : 'Test your knowledge and prepare your ELEVATE By IBN certificate.'; ?></p>
-            <div class="catalogue-track-switch">
-                <a href="/certifications?track=sap" class="track-btn <?php echo $track === 'sap' ? 'active' : ''; ?>"><?php echo h($L['nav']['sapTraining']); ?></a>
-                <a href="/certifications?track=odoo" class="track-btn <?php echo $track === 'odoo' ? 'active' : ''; ?>"><?php echo h($L['nav']['odooTraining']); ?></a>
+<section class="page-hero page-hero-certifications">
+    <div class="container">
+        <nav class="breadcrumb-light" aria-label="Breadcrumb">
+            <a href="/"><?php echo h($nav['home']); ?></a>
+            <span>/</span>
+            <span><?php echo h($L['nav']['certifications']); ?></span>
+        </nav>
+        <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-end gap-4">
+            <div>
+                <span class="eyebrow eyebrow-light"><?php echo h(elevate_track_label($track, $lang)); ?></span>
+                <h1><?php echo $isEn ? 'Certifications and mock exams' : 'Certifications et examens blancs'; ?></h1>
+                <p><?php echo $isEn
+                    ? 'Test your knowledge with free practice exams, then prepare your ELEVATE certificate through a trainer-led process.'
+                    : 'Testez vos connaissances avec des examens d’entraînement gratuits, puis préparez votre attestation ELEVATE via un parcours encadré.'; ?></p>
+            </div>
+            <div class="track-switch" role="group" aria-label="<?php echo $isEn ? 'Choose a track' : 'Choisir un parcours'; ?>">
+                <a href="/sap/certifications" class="<?php echo $track === 'sap' ? 'active' : ''; ?>"><?php echo h($L['nav']['sapTraining']); ?></a>
+                <a href="/odoo/certifications" class="<?php echo $track === 'odoo' ? 'active' : ''; ?>"><?php echo h($L['nav']['odooTraining']); ?></a>
             </div>
         </div>
-    </section>
+    </div>
+</section>
 
-    <section class="container">
-        <section class="examens section">
-            <div class="examens-header">
-                <div>
-                    <h3><?php echo $lang === 'fr' ? 'Espace A â€” Examens blancs gratuits' : 'Space A â€” Free Mock Exams'; ?></h3>
-                    <p><?php echo $lang === 'fr' ? 'Ã‰valuez votre niveau sans connexion.' : 'Assess your level without login.'; ?></p>
-                </div>
-                <a href="/evaluation" class="btn btn-primary">
-                    â–¶ <?php echo $lang === 'fr' ? 'Passer un examen' : 'Take an exam'; ?>
-                </a>
+<section class="section">
+    <div class="container">
+        <div class="section-heading d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3">
+            <div>
+                <span class="eyebrow"><?php echo $isEn ? 'Free practice' : 'Entraînement gratuit'; ?></span>
+                <h2><?php echo $isEn ? 'Mock exams' : 'Examens blancs'; ?></h2>
+                <p><?php echo $isEn ? 'No account required. Each exam is corrected immediately with explanations.' : 'Aucun compte requis. Chaque examen est corrigé immédiatement avec des explications.'; ?></p>
             </div>
-            <div class="examens-grid">
-                <?php
-                $examensSapFr = [
-                    ['module' => 'SAP FI', 'title' => 'ComptabilitÃ© GÃ©nÃ©rale', 'questions' => 20, 'temps' => 30],
-                    ['module' => 'SAP MM', 'title' => 'Achats & Stocks', 'questions' => 20, 'temps' => 30],
-                    ['module' => 'SAP SD', 'title' => 'Ventes & Distribution', 'questions' => 20, 'temps' => 30],
-                    ['module' => 'SAP ABAP', 'title' => 'DÃ©veloppement', 'questions' => 25, 'temps' => 45],
-                ];
-                $examensSapEn = [
-                    ['module' => 'SAP FI', 'title' => 'General Ledger', 'questions' => 20, 'temps' => 30],
-                    ['module' => 'SAP MM', 'title' => 'Purchasing & Inventory', 'questions' => 20, 'temps' => 30],
-                    ['module' => 'SAP SD', 'title' => 'Sales & Distribution', 'questions' => 20, 'temps' => 30],
-                    ['module' => 'SAP ABAP', 'title' => 'Development', 'questions' => 25, 'temps' => 45],
-                ];
-                $examensOdooFr = [
-                    ['module' => 'Odoo', 'title' => 'ComptabilitÃ©', 'questions' => 20, 'temps' => 30],
-                    ['module' => 'Odoo', 'title' => 'Ventes & Achats', 'questions' => 20, 'temps' => 30],
-                    ['module' => 'Odoo', 'title' => 'Technique & Personnalisation', 'questions' => 20, 'temps' => 30],
-                ];
-                $examensOdooEn = [
-                    ['module' => 'Odoo', 'title' => 'Accounting', 'questions' => 20, 'temps' => 30],
-                    ['module' => 'Odoo', 'title' => 'Sales & Purchase', 'questions' => 20, 'temps' => 30],
-                    ['module' => 'Odoo', 'title' => 'Technical & Customization', 'questions' => 20, 'temps' => 30],
-                ];
-
-                $examens = $track === 'sap' ? ($lang === 'fr' ? $examensSapFr : $examensSapEn) : ($lang === 'fr' ? $examensOdooFr : $examensOdooEn);
-                $logoSrc = $track === 'odoo' ? '/assets/images/odoo-logo.svg' : '/assets/images/sap-logo.svg';
-                foreach ($examens as $i => $exam):
-                ?>
-                <div class="examen-card card">
-                    <div class="examen-header">
-                        <img src="<?php echo h($logoSrc); ?>" alt="<?php echo h($exam['module']); ?>" class="examen-logo">
-                        <span class="examen-module"><?php echo h($exam['module']); ?></span>
+            <a href="/evaluation?track=<?php echo h($track); ?>" class="btn btn-elevate-outline"><?php echo $isEn ? 'Choose an exam' : 'Choisir un examen'; ?> →</a>
+        </div>
+        <div class="row g-4">
+            <?php foreach ($exams as $exam): ?>
+            <div class="col-md-6 col-xl-3">
+                <article class="exam-card">
+                    <span class="exam-module"><?php echo h($exam['module']); ?></span>
+                    <h3><?php echo h($isEn ? $exam['titleEn'] : $exam['title']); ?></h3>
+                    <div class="exam-meta">
+                        <span><?php echo h((string) $exam['questionCount']); ?> <?php echo $isEn ? 'questions' : 'questions'; ?></span>
+                        <span><?php echo h((string) $exam['minutes']); ?> min</span>
+                        <span><?php echo $isEn ? 'Free' : 'Gratuit'; ?></span>
                     </div>
-                    <h4 class="examen-title"><?php echo h($exam['title']); ?></h4>
-                    <div class="examen-stats">
-                        <div class="stat">
-                            <span class="stat-number"><?php echo h($exam['questions']); ?></span>
-                            <span class="stat-label"><?php echo $lang === 'fr' ? 'questions' : 'questions'; ?></span>
-                        </div>
-                        <div class="stat">
-                            <span class="stat-number"><?php echo h($exam['temps']); ?> min</span>
-                            <span class="stat-label"><?php echo $lang === 'fr' ? 'chrono' : 'timer'; ?></span>
-                        </div>
-                        <div class="stat stat-free">
-                            <span class="stat-number"><?php echo $lang === 'fr' ? 'Gratuit' : 'Free'; ?></span>
-                            <span class="stat-label"></span>
-                        </div>
-                    </div>
-                    <a href="/evaluation?module=<?php echo urlencode($exam['module']); ?>" class="text-link"><?php echo $lang === 'fr' ? 'Commencer l\'examen' : 'Start exam'; ?> â†’</a>
-                </div>
-                <?php endforeach; ?>
+                    <a href="/evaluation?module=<?php echo urlencode($exam['slug']); ?>&track=<?php echo h($exam['track']); ?>" class="text-link"><?php echo $isEn ? 'Start the exam' : 'Commencer l’examen'; ?> →</a>
+                </article>
             </div>
+            <?php endforeach; ?>
+        </div>
+    </div>
+</section>
 
-            <?php
-            $certs = [
-                [
-                    'slug' => 'cert-s4hana-finance',
-                    'title' => 'Certification S/4HANA Finance',
-                    'titleEn' => 'S/4HANA Finance Certification',
-                    'code' => 'C_TS4FI',
-                    'officialName' => 'SAP Certified Associate â€“ SAP S/4HANA Cloud Private Edition, Financial Accounting',
-                    'track' => 'sap',
-                ],
-                [
-                    'slug' => 'cert-s4hana-logistique',
-                    'title' => 'Certification S/4HANA Logistique',
-                    'titleEn' => 'S/4HANA Logistics Certification',
-                    'code' => 'C_S4CFI',
-                    'officialName' => 'SAP Certified Associate â€“ SAP S/4HANA Cloud Public Edition, Implementation Consultant',
-                    'track' => 'sap',
-                ],
-                [
-                    'slug' => 'cert-abap',
-                    'title' => 'Certification ABAP',
-                    'titleEn' => 'ABAP Certification',
-                    'code' => 'C_ABAPD_2309',
-                    'officialName' => 'SAP Certified Development Associate â€“ ABAP',
-                    'track' => 'sap',
-                ],
-                [
-                    'slug' => 'cert-odoo-fonctionnel',
-                    'title' => 'Certification Odoo Fonctionnel',
-                    'titleEn' => 'Odoo Functional Certification',
-                    'code' => 'ODOO-FUNC',
-                    'officialName' => 'Certification fonctionnelle Odoo (ComptabilitÃ©, Ventes, Achats)',
-                    'track' => 'odoo',
-                ],
-                [
-                    'slug' => 'cert-odoo-technique',
-                    'title' => 'Certification Odoo Technique',
-                    'titleEn' => 'Odoo Technical Certification',
-                    'code' => 'ODOO-TECH',
-                    'officialName' => 'Certification technique Odoo (Personnalisation et dÃ©veloppement)',
-                    'track' => 'odoo',
-                ],
-            ];
-            $certsFiltered = array_filter($certs, function($c) use ($track) { return $c['track'] === $track; });
-            if (!empty($certsFiltered)):
-            ?>
-            <div class="certifications-path">
-                <h4><?php echo $lang === 'fr' ? 'Certifications du parcours' : 'Path certifications'; ?></h4>
-                <div class="certs-grid">
-                    <?php foreach ($certsFiltered as $c):
-                    $ctitle = $lang === 'fr' ? $c['title'] : $c['titleEn'];
-                    ?>
-                    <div class="cert-card card">
-                        <div class="cert-header">
-                            <span>ðŸ†</span>
-                            <span class="cert-code"><?php echo h($c['code']); ?></span>
-                        </div>
-                        <h5 class="cert-title"><?php echo h($ctitle); ?></h5>
-                        <p class="cert-official"><?php echo h($c['officialName']); ?></p>
-                    </div>
-                    <?php endforeach; ?>
-                </div>
+<section class="section section-surface">
+    <div class="container">
+        <div class="section-heading">
+            <span class="eyebrow"><?php echo $isEn ? 'SAP and Odoo credentials' : 'Titres SAP et Odoo'; ?></span>
+            <h2><?php echo $isEn ? 'Certification preparation tracks' : 'Parcours de préparation aux certifications'; ?></h2>
+            <p><?php echo $isEn
+                ? 'Official exams are delivered by their respective vendors. ELEVATE helps you prepare and does not issue official SAP or Odoo certification.'
+                : 'Les examens officiels sont délivrés par leurs éditeurs respectifs. ELEVATE vous aide à préparer et ne délivre pas de certification officielle SAP ou Odoo.'; ?></p>
+        </div>
+        <div class="row g-4">
+            <?php foreach ($certifications as $certification): ?>
+            <div class="col-md-6 col-xl-4">
+                <article class="cert-card">
+                    <span class="cert-code"><?php echo h($certification['code']); ?></span>
+                    <h3><?php echo h($isEn ? $certification['titleEn'] : $certification['title']); ?></h3>
+                    <p><?php echo h($isEn ? $certification['officialNameEn'] : $certification['officialName']); ?></p>
+                    <?php $prepPath = null; foreach (elevate_parcours() as $path) { if ($path['slug'] === $certification['prepParcoursSlug']) { $prepPath = $path; break; } } ?>
+                    <?php if ($prepPath): ?>
+                    <a class="text-link" href="/parcours?track=<?php echo h($certification['track']); ?>"><?php echo $isEn ? 'See the preparation path' : 'Voir le parcours de préparation'; ?> →</a>
+                    <?php endif; ?>
+                </article>
             </div>
-            <?php endif; ?>
+            <?php endforeach; ?>
+        </div>
+        <div class="notice-card mt-4">
+            <strong><?php echo $isEn ? 'Important:' : 'Important :'; ?></strong>
+            <?php echo $isEn
+                ? 'Mock exams are training tools. They are not official certifications and do not automatically issue a certificate.'
+                : 'Les examens blancs sont des outils d’entraînement. Ils ne constituent pas une certification officielle et ne délivrent pas automatiquement d’attestation.'; ?>
+        </div>
+    </div>
+</section>
 
-            <div class="exam-disclaimer card bg-amber">
-                <div class="disclaimer-content">
-                    <span>ðŸ›¡ï¸</span>
-                    <p><?php echo $lang === 'fr' ? 'Ces examens blancs sont des outils d\'entraÃ®nement. Ils ne constituent pas une certification officielle et ne dÃ©livrent pas d\'attestation automatiquement.' : 'These mock exams are practice tools. They are not official certifications and do not automatically issue a certificate.'; ?></p>
-                </div>
+<section class="section">
+    <div class="container">
+        <div class="row g-5">
+            <div class="col-lg-6">
+                <span class="eyebrow"><?php echo $isEn ? 'ELEVATE certificate' : 'Attestation ELEVATE'; ?></span>
+                <h2><?php echo $isEn ? 'How the ELEVATE certificate process works' : 'Comment fonctionne l’attestation ELEVATE'; ?></h2>
+                <p><?php echo $isEn
+                    ? 'The ELEVATE By IBN certificate is issued only after a trainer validates the full learning process. It is not an official SAP or Odoo certification.'
+                    : 'L’attestation ELEVATE By IBN est délivrée uniquement après validation du parcours complet par un formateur. Elle n’est pas une certification officielle SAP ou Odoo.'; ?></p>
+                <a href="/contact" class="btn btn-elevate"><?php echo $isEn ? 'Start the process' : 'Démarrer le parcours'; ?></a>
             </div>
-        </section>
-
-        <section class="attestation section">
-            <div class="attestation-header">
-                <h3><?php echo $lang === 'fr' ? 'Espace B â€” Attestations ELEVATE By IBN' : 'Space B â€” ELEVATE By IBN Certificates'; ?></h3>
-                <p><?php echo $lang === 'fr' ? 'Comment obtenir votre attestation aprÃ¨s validation pÃ©dagogique.' : 'How to obtain your certificate after pedagogical validation.'; ?></p>
-            </div>
-            <div class="attestation-grid">
-                <div class="attestation-steps">
+            <div class="col-lg-6">
+                <ol class="certificate-steps">
                     <?php
-                    $etapes = $lang === 'fr' ? [
-                        'Contactez ELEVATE By IBN via le formulaire',
-                        'Ã‰changez avec un formateur',
-                        'DÃ©finissez votre parcours de formation',
-                        'Suivez la formation convenue',
-                        'RÃ©alisez les exercices et travaux pratiques',
-                        'Passez l\'Ã©valuation finale',
-                        'Recevez votre attestation ELEVATE By IBN',
+                    $steps = $isEn ? [
+                        'Contact ELEVATE By IBN.',
+                        'Discuss your background and goal with a trainer.',
+                        'Agree on a training path and schedule.',
+                        'Complete the training and practical exercises.',
+                        'Take the final assessment.',
+                        'Receive the ELEVATE certificate after validation.',
                     ] : [
-                        'Contact ELEVATE By IBN via the form',
-                        'Talk with a trainer',
-                        'Define your training path',
-                        'Follow the agreed training',
-                        'Complete exercises and practical work',
-                        'Take the final assessment',
-                        'Receive your ELEVATE By IBN certificate',
+                        'Contactez ELEVATE By IBN.',
+                        'Échangez avec un formateur sur votre parcours et votre objectif.',
+                        'Définissez un parcours et un calendrier de formation.',
+                        'Suivez la formation et réalisez les exercices pratiques.',
+                        'Passez l’évaluation finale.',
+                        'Recevez l’attestation ELEVATE après validation.',
                     ];
-                    foreach ($etapes as $i => $etape):
-                    ?>
-                    <div class="etape-item">
-                        <div class="etape-number"><?php echo $i + 1; ?></div>
-                        <p><?php echo h($etape); ?></p>
-                    </div>
+                    foreach ($steps as $index => $step): ?>
+                    <li>
+                        <span><?php echo h((string) ($index + 1)); ?></span>
+                        <p><?php echo h($step); ?></p>
+                    </li>
                     <?php endforeach; ?>
-                </div>
-                <div class="attestation-info card">
-                    <h4><?php echo $lang === 'fr' ? 'Points importants' : 'Important notes'; ?></h4>
-                    <ul class="attestation-list">
-                        <li>âœ“ <?php echo $lang === 'fr' ? 'Aucune connexion requise pour les examens blancs' : 'No login required for mock exams'; ?></li>
-                        <li>âœ“ <?php echo $lang === 'fr' ? 'L\'attestation est dÃ©livrÃ©e uniquement aprÃ¨s validation par un formateur' : 'Certificate issued only after trainer validation'; ?></li>
-                        <li>âœ“ <?php echo $lang === 'fr' ? 'L\'attestation ELEVATE By IBN n\'est pas une certification officielle' : 'The ELEVATE By IBN certificate is not an official certification'; ?></li>
-                        <li>âœ“ <?php echo $lang === 'fr' ? 'Contactez un formateur pour dÃ©finir votre parcours' : 'Contact a trainer to define your path'; ?></li>
-                    </ul>
-                    <a href="/contact" class="btn btn-primary">
-                        ðŸ“§ <?php echo $lang === 'fr' ? 'Contacter un formateur' : 'Contact a trainer'; ?>
-                    </a>
-                </div>
+                </ol>
             </div>
-        </section>
-    </section>
+        </div>
+    </div>
+</section>
 
 <?php require_once __DIR__ . '/../includes/footer.php'; ?>
-
-

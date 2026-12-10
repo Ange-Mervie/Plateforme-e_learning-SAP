@@ -1,236 +1,133 @@
-﻿<?php
+<?php
+require_once __DIR__ . '/../config/app.php';
+require_once __DIR__ . '/../includes/data.php';
+
+$lang = current_lang();
+$isEn = $lang === 'en';
+$pageTitle = 'IBN Group';
+$pageDescription = $isEn
+    ? 'IBN Group: SAP consulting, ERP implementation, training and technology services from Douala, Cameroon.'
+    : 'IBN Group : conseil SAP, implémentation ERP, formation et services technologiques depuis Douala, Cameroun.';
+
 require_once __DIR__ . '/../includes/header.php';
+
+$services = [
+    [
+        'title' => $isEn ? 'SAP consulting and implementation' : 'Conseil et implémentation SAP',
+        'text' => $isEn
+            ? 'Functional and technical support for SAP projects, including S/4HANA, FI, MM, SD, ABAP and HCM.'
+            : 'Accompagnement fonctionnel et technique des projets SAP, notamment S/4HANA, FI, MM, SD, ABAP et HCM.',
+    ],
+    [
+        'title' => $isEn ? 'Digital transformation' : 'Transformation digitale',
+        'text' => $isEn
+            ? 'Support for organizations that need to structure, modernize or integrate their business processes.'
+            : 'Accompagnement des organisations qui doivent structurer, moderniser ou intégrer leurs processus métier.',
+    ],
+    [
+        'title' => $isEn ? 'Professional training' : 'Formation professionnelle',
+        'text' => $isEn
+            ? 'SAP and Odoo training built around practical cases, labs and trainer feedback.'
+            : 'Formations SAP et Odoo construites autour de cas pratiques, de labs et du retour d’un formateur.',
+    ],
+    [
+        'title' => $isEn ? 'Technology and risk services' : 'Services technologiques et risques',
+        'text' => $isEn
+            ? 'Technology services, cybersecurity awareness, forensic and risk advisory capabilities.'
+            : 'Services technologiques, sensibilisation à la cybersécurité, forensique et conseil en gestion des risques.',
+    ],
+];
 ?>
-    <section class="ibn-group-hero">
-        <div class="ibn-group-hero-overlay"></div>
-        <div class="ibn-group-hero-content container">
-            <span class="ibn-badge">
-                <span>ðŸ¢</span> IBN Group
-            </span>
-            <h1 class="ibn-group-title"><?php echo $lang === 'fr' ? $L['ibnGroup']['heroTitle'] : $L['ibnGroup']['heroTitle']; ?></h1>
-            <p class="ibn-group-subtitle"><?php echo $lang === 'fr' ? $L['ibnGroup']['heroSubtitle'] : $L['ibnGroup']['heroSubtitle']; ?></p>
-            <div class="ibn-group-actions">
-                <a href="<?php echo h($app['ibn_linkedin']); ?>" target="_blank" rel="noopener noreferrer" class="btn btn-outline-white">
-                    <span>ðŸ”—</span> <?php echo $lang === 'fr' ? $L['ibnGroup']['followLinkedin'] : $L['ibnGroup']['followLinkedin']; ?>
-                </a>
+<section class="page-hero page-hero-ibn">
+    <div class="container">
+        <nav class="breadcrumb-light" aria-label="Breadcrumb">
+            <a href="/"><?php echo h($nav['home']); ?></a>
+            <span>/</span>
+            <span>IBN Group</span>
+        </nav>
+        <span class="eyebrow eyebrow-light"><?php echo $isEn ? 'Parent company' : 'Entreprise mère'; ?></span>
+        <h1><?php echo $isEn ? 'A technology partner for SAP projects.' : 'Un partenaire technologique pour vos projets SAP.'; ?></h1>
+        <p><?php echo $isEn
+            ? 'IBN Group is a technology and enterprise solutions consulting company based in Douala, Cameroon, with an operational presence in Yaoundé and a consultant network in South Africa and Germany.'
+            : 'IBN Group est une entreprise de conseil en technologies et solutions d’entreprise basée à Douala, au Cameroun, avec une présence opérationnelle à Yaoundé et un réseau de consultants en Afrique du Sud et en Allemagne.'; ?></p>
+        <div class="d-flex flex-wrap gap-2">
+            <a href="https://www.linkedin.com/in/ibn-group-755332227/" class="btn btn-light" target="_blank" rel="noopener">LinkedIn IBN Group</a>
+            <a href="https://ibngroup.cm" class="btn btn-outline-light" target="_blank" rel="noopener">ibngroup.cm</a>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="row g-5 align-items-start">
+            <div class="col-lg-7">
+                <span class="eyebrow"><?php echo $isEn ? 'The company' : 'L’entreprise'; ?></span>
+                <h2><?php echo $isEn ? 'SAP expertise, training and implementation.' : 'Expertise SAP, formation et implémentation.'; ?></h2>
+                <p><?php echo $isEn
+                    ? 'Founded as an SAP specialist firm, IBN Group supports African organizations in their digital transformation, from strategy to implementation. Its activities cover technology consulting, SAP ERP projects, professional training, cybersecurity and risk-related services.'
+                    : 'Fondée comme cabinet SAP spécialisé, IBN Group accompagne les organisations africaines dans leur transformation digitale, de la stratégie à l’implémentation. Ses activités couvrent le conseil technologique, les projets ERP SAP, la formation professionnelle, la cybersécurité et les services liés aux risques.'; ?></p>
+                <p><?php echo $isEn
+                    ? 'ELEVATE By IBN is the training platform of the group. It focuses on practical SAP and Odoo skills, structured learning paths and trainer-validated certificates.'
+                    : 'ELEVATE By IBN est la plateforme de formation du groupe. Elle met l’accent sur des compétences SAP et Odoo pratiques, des parcours structurés et des attestations validées par un formateur.'; ?></p>
+            </div>
+            <div class="col-lg-5">
+                <div class="info-card">
+                    <h3><?php echo $isEn ? 'Key information' : 'Informations clés'; ?></h3>
+                    <dl>
+                        <div><dt><?php echo $isEn ? 'Headquarters' : 'Siège'; ?></dt><dd>Bonamoussadi, Douala, Cameroun</dd></div>
+                        <div><dt><?php echo $isEn ? 'Operational presence' : 'Présence opérationnelle'; ?></dt><dd>Douala, Yaoundé</dd></div>
+                        <div><dt><?php echo $isEn ? 'Consultant network' : 'Réseau de consultants'; ?></dt><dd><?php echo $isEn ? 'Africa and Germany' : 'Afrique et Allemagne'; ?></dd></div>
+                        <div><dt><?php echo $isEn ? 'SAP scope' : 'Périmètre SAP'; ?></dt><dd>S/4HANA, FI, MM, SD, ABAP, HCM</dd></div>
+                    </dl>
+                </div>
             </div>
         </div>
-    </section>
+    </div>
+</section>
 
-    <section class="container">
-        <section class="ibn-group-intro">
-            <div class="intro-grid">
-                <div class="intro-text">
-                    <h2><?php echo $lang === 'fr' ? 'IBN Group Expert SAP en Afrique' : 'IBN Group SAP Expert in Africa'; ?></h2>
-                    <p><?php echo $lang === 'fr' ? 'IBN Group est une entreprise de conseil en technologies et solutions d\'entreprise basÃ©e Ã  Douala, Cameroun, avec une prÃ©sence opÃ©rationnelle Ã  YaoundÃ© et un rÃ©seau de consultants en Afrique du Sud et en Allemagne. FondÃ©e comme cabinet SAP spÃ©cialisÃ©, IBN Group accompagne les organisations africaines dans leur transformation digitale, de la stratÃ©gie Ã  l\'implÃ©mentation.' : 'IBN Group is a technology and enterprise solutions consulting company based in Douala, Cameroon, with an operational presence in YaoundÃ© and a network of consultants in South Africa and Germany. Founded as a SAP specialist firm, it supports African organizations in their digital transformation, from strategy to implementation.'; ?></p>
-                    <p><?php echo $lang === 'fr' ? 'Nous intervenons sur les modules SAP FI, CO, MM, SD, ABAP et S/4HANA, avec des certifications officielles et un partenariat avec IICFIP et Canopus pour les licences SAP.' : 'We work on SAP FI, CO, MM, SD, ABAP and S/4HANA modules, with official certifications and a partnership with IICFIP and Canopus for SAP licenses.'; ?></p>
-                </div>
-                <div class="intro-image">
-                    <img src="/assets/images/ibn-group-team.jpeg" alt="IBN Group">
+<section class="section section-surface">
+    <div class="container">
+        <div class="section-heading">
+            <span class="eyebrow"><?php echo $isEn ? 'Activities' : 'Activités'; ?></span>
+            <h2><?php echo $isEn ? 'Where IBN Group can help' : 'Ce que IBN Group peut apporter'; ?></h2>
+        </div>
+        <div class="row g-4">
+            <?php foreach ($services as $service): ?>
+            <div class="col-md-6">
+                <article class="service-card">
+                    <h3><?php echo h($service['title']); ?></h3>
+                    <p><?php echo h($service['text']); ?></p>
+                </article>
+            </div>
+            <?php endforeach; ?>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="row g-4 align-items-center">
+            <div class="col-lg-8">
+                <span class="eyebrow"><?php echo $isEn ? 'Partnership' : 'Partenariat'; ?></span>
+                <h2><?php echo $isEn ? 'Work with IBN Group' : 'Travailler avec IBN Group'; ?></h2>
+                <p><?php echo $isEn
+                    ? 'For consulting, SAP implementation, enterprise training or partnership requests, contact the IBN Group team directly.'
+                    : 'Pour une demande de conseil, d’implémentation SAP, de formation en entreprise ou de partenariat, contactez directement l’équipe IBN Group.'; ?></p>
+                <div class="d-flex flex-wrap gap-2">
+                    <a href="mailto:<?php echo h($app['support_email']); ?>" class="btn btn-elevate"><?php echo h($app['support_email']); ?></a>
+                    <a href="tel:<?php echo h(preg_replace('/\s+/', '', $app['support_phone'])); ?>" class="btn btn-elevate-outline"><?php echo h($app['support_phone']); ?></a>
                 </div>
             </div>
-        </section>
-
-        <section class="ibn-group-sections">
-            <div class="container">
-                <div class="sections-grid">
-                    <?php
-                    $sections = [
-                        [
-                            'id' => 'entreprise',
-                            'title' => $lang === 'fr' ? $L['ibnGroup']['entreprise'] : $L['ibnGroup']['entreprise'],
-                            'icon' => 'ðŸ¢',
-                            'color' => 'text-navy',
-                            'description' => $lang === 'fr' ? 'IBN Group est une entreprise de conseil en technologies et solutions d\'entreprise basÃ©e Ã  Douala, Cameroun, avec un rÃ©seau de consultants en Afrique du Sud et en Allemagne. FondÃ©e comme cabinet SAP spÃ©cialisÃ©, IBN Group accompagne les organisations africaines dans leur transformation digitale.' : 'IBN Group is a technology and enterprise solutions consulting company based in Douala, Cameroon, with a network of consultants in South Africa and Germany. Founded as a SAP specialist firm, it supports African organizations in their digital transformation.',
-                            'details' => [
-                                ['label' => $lang === 'fr' ? 'SiÃ¨ge social' : 'Headquarters', 'value' => 'Bonamoussadi, Douala, Cameroun'],
-                                ['label' => $lang === 'fr' ? 'PrÃ©sence' : 'Presence', 'value' => 'Douala'],
-                                ['label' => $lang === 'fr' ? 'SpÃ©cialitÃ©' : 'Specialty', 'value' => 'Conseil SAP'],
-                            ],
-                        ],
-                        [
-                            'id' => 'activites',
-                            'title' => $lang === 'fr' ? $L['ibnGroup']['activites'] : $L['ibnGroup']['activites'],
-                            'icon' => 'ðŸ“Š',
-                            'color' => 'text-primary',
-                            'description' => $lang === 'fr' ? 'IBN Group intervient sur l\'ensemble de la chaÃ®ne de valeur numÃ©rique: conseil en technologies, implÃ©mentation ERP SAP, formation professionnelle, cybersÃ©curitÃ© et services de forensic et d\'investigation.' : 'IBN Group operates across the entire digital value chain: technology consulting, SAP ERP implementation, professional training, cybersecurity, and forensic and investigation services.',
-                            'details' => [
-                                ['label' => 'SAP & ERP', 'value' => 'S/4HANA'],
-                                ['label' => $lang === 'fr' ? 'CybersÃ©curitÃ©' : 'Cybersecurity', 'value' => $lang === 'fr' ? 'Protection des systÃ¨mes' : 'System protection'],
-                                ['label' => $lang === 'fr' ? 'Formation' : 'Training', 'value' => 'SAP, cybersÃ©curitÃ©'],
-                            ],
-                        ],
-                        [
-                            'id' => 'services',
-                            'title' => $lang === 'fr' ? $L['ibnGroup']['services'] : $L['ibnGroup']['services'],
-                            'icon' => 'ðŸ’»',
-                            'color' => 'text-emerald',
-                            'description' => $lang === 'fr' ? 'Conseil SAP, implÃ©mentation, intÃ©gration, support et maintenance des environnements SAP, ainsi que la transformation digitale des entreprises et institutions publiques.' : 'SAP consulting, implementation, integration, support and maintenance of SAP environments, as well as digital transformation of companies and public institutions.',
-                            'details' => [
-                                ['label' => 'Business Tech Solutions', 'value' => $lang === 'fr' ? 'Solutions tech sur mesure et implÃ©mentation' : 'Custom tech solutions and implementation'],
-                                ['label' => 'Digital Transformation', 'value' => 'SAP S/4HANA'],
-                                ['label' => $lang === 'fr' ? 'Forensic & Risk Advisory' : 'Forensic & Risk Advisory', 'value' => $lang === 'fr' ? 'Audit, prÃ©vention de la fraude et contrÃ´le interne' : 'Audit, fraud prevention and internal control'],
-                            ],
-                        ],
-                        [
-                            'id' => 'expertises',
-                            'title' => $lang === 'fr' ? $L['ibnGroup']['expertises'] : $L['ibnGroup']['expertises'],
-                            'icon' => 'ðŸŒ',
-                            'color' => 'text-amber',
-                            'description' => $lang === 'fr' ? 'Expertise sur les modules SAP S/4HANA, ABAP, FI, MM, SD, SuccessFactors et les domaines fonctionnel, technique, data et cybersÃ©curitÃ©.' : 'Expertise in SAP S/4HANA, ABAP, FI, MM, SD, SuccessFactors modules and functional, technical, data and cybersecurity domains.',
-                            'details' => [
-                                ['label' => $lang === 'fr' ? 'Modules SAP' : 'SAP Modules', 'value' => 'FI, MM, SD, ABAP, S/4HANA, HCM'],
-                                ['label' => $lang === 'fr' ? 'Certifications' : 'Certifications', 'value' => $lang === 'fr' ? 'PrÃ©paration aux certifications SAP officielles' : 'Preparation for official SAP certifications'],
-                                ['label' => $lang === 'fr' ? 'Forensique numÃ©rique' : 'Digital Forensics', 'value' => 'IICFIP â€” Digital forensics et AML'],
-                            ],
-                        ],
-                        [
-                            'id' => 'accompagnement',
-                            'title' => $lang === 'fr' ? $L['ibnGroup']['accompagnement'] : $L['ibnGroup']['accompagnement'],
-                            'icon' => 'ðŸ¤',
-                            'color' => 'text-violet',
-                            'description' => $lang === 'fr' ? 'Accompagnement sur mesure pour les entreprises et universitÃ©s dans leurs projets SAP, de la stratÃ©gie Ã  l\'implÃ©mentation, avec support technique de niveau 3 (Tier-3).' : 'Tailored support for companies and universities in their SAP projects, from strategy to implementation, with Tier-3 technical support.',
-                            'details' => [
-                                ['label' => $lang === 'fr' ? 'ModalitÃ©s' : 'Terms', 'value' => $lang === 'fr' ? 'Conseil Â· ImplÃ©mentation Â· Formation Â· Support' : 'Consulting Â· Implementation Â· Training Â· Support'],
-                                ['label' => $lang === 'fr' ? 'Canaux' : 'Channels', 'value' => $lang === 'fr' ? 'Appel de consultation' : 'Consultation call'],
-                            ],
-                        ],
-                    ];
-                    foreach ($sections as $section):
-                    ?>
-                    <article class="ibn-section-card card" id="<?php echo h($section['id']); ?>">
-                        <div class="ibn-section-icon"><?php echo h($section['icon']); ?></div>
-                        <h3><?php echo h($section['title']); ?></h3>
-                        <p><?php echo h($section['description']); ?></p>
-                        <ul class="ibn-section-details">
-                            <?php foreach ($section['details'] as $detail): ?>
-                            <li>
-                                <span class="detail-label"><?php echo h($detail['label']); ?> :</span>
-                                <span class="detail-value"><?php echo h($detail['value']); ?></span>
-                            </li>
-                            <?php endforeach; ?>
-                        </ul>
-                    </article>
-                    <?php endforeach; ?>
-                </div>
+            <div class="col-lg-4">
+                <a href="/catalogue?track=sap" class="btn btn-elevate-outline w-100 mb-2"><?php echo $isEn ? 'Explore the SAP catalog' : 'Découvrir le catalogue SAP'; ?></a>
+                <a href="/contact" class="btn btn-elevate w-100"><?php echo $isEn ? 'Contact ELEVATE' : 'Contacter ELEVATE'; ?></a>
             </div>
-        </section>
-
-        <section id="realisations" class="ibn-realisations bg-surface">
-            <div class="container">
-                <div class="text-center">
-                    <span class="section-eyebrow"><?php echo $lang === 'fr' ? 'RÃ©alisations' : 'Our Projects'; ?></span>
-                    <h2><?php echo $lang === 'fr' ? 'Projets SAP et transformation digitale' : 'SAP Projects and Digital Transformation'; ?></h2>
-                    <p><?php echo $lang === 'fr' ? 'Des projets menÃ©s pour des entreprises et institutions publiques en Afrique, avec un rÃ©seau de consultants certifiÃ©s.' : 'Projects carried out for companies and public institutions in Africa, with a network of certified consultants.'; ?></p>
-                </div>
-                <div class="realisations-grid">
-                    <?php
-                    $realisations = [
-                        ['label' => $lang === 'fr' ? 'Secteurs' : 'Sectors', 'value' => $lang === 'fr' ? 'Entreprises privÃ©es Â· Institutions publiques Â· Gouvernements' : 'Private companies Â· Public institutions Â· Governments'],
-                        ['label' => $lang === 'fr' ? 'Partenariats' : 'Partnerships', 'value' => 'IICFIP Â· Canopus (licences SAP officielles)'],
-                        ['label' => $lang === 'fr' ? 'RÃ©seau' : 'Network', 'value' => $lang === 'fr' ? 'Consultants certifiÃ©s en Afrique' : 'Certified consultants in Africa'],
-                    ];
-                    foreach ($realisations as $r):
-                    ?>
-                    <article class="realisation-card card">
-                        <p class="realisation-label"><?php echo h($r['label']); ?></p>
-                        <p class="realisation-value"><?php echo h($r['value']); ?></p>
-                    </article>
-                    <?php endforeach; ?>
-                </div>
-            </div>
-        </section>
-
-        <section id="accompagnement" class="ibn-accompagnement">
-            <div class="container">
-                <div class="text-center">
-                    <h2><?php echo $lang === 'fr' ? 'Offres d\'accompagnement' : 'Support offerings'; ?></h2>
-                    <p><?php echo $lang === 'fr' ? 'IBN Group propose des offres d\'accompagnement adaptÃ©es aux besoins des entreprises et des universitÃ©s.' : 'IBN Group offers support offerings tailored to the needs of companies and universities.'; ?></p>
-                </div>
-                <div class="accompagnement-grid">
-                    <?php
-                    $offers = [
-                        ['title' => $lang === 'fr' ? 'Conseil SAP' : 'SAP Consulting', 'desc' => $lang === 'fr' ? 'Accompagnement stratÃ©gique et fonctionnel sur les modules SAP (FI, MM, SD, ABAP, HCM).' : 'Strategic and functional support on SAP modules (FI, MM, SD, ABAP, HCM).'],
-                        ['title' => $lang === 'fr' ? 'Transformation digitale' : 'Digital Transformation', 'desc' => $lang === 'fr' ? 'ImplÃ©mentation SAP S/4HANA et SAP Business One pour entreprises et institutions publiques.' : 'SAP S/4HANA and SAP Business One implementation for companies and public institutions.'],
-                        ['title' => $lang === 'fr' ? 'Formation certifiante' : 'Certifying Training', 'desc' => $lang === 'fr' ? 'PrÃ©paration aux certifications SAP officielles avec labs pratiques et Ã©valuations.' : 'Preparation for official SAP certifications with practical labs and assessments.'],
-                    ];
-                    foreach ($offers as $i => $offer):
-                    ?>
-                    <article class="offer-card card">
-                        <h3><?php echo h($offer['title']); ?></h3>
-                        <p><?php echo h($offer['desc']); ?></p>
-                        <a href="/catalogue?track=sap" class="text-link"><?php echo $lang === 'fr' ? 'En savoir plus' : 'Learn more'; ?> <span>â†’</span></a>
-                    </article>
-                    <?php endforeach; ?>
-                </div>
-            </div>
-        </section>
-
-        <section id="contact" class="ibn-contact py-20">
-            <div class="container">
-                <div class="contact-card card bg-navy text-white">
-                    <div class="contact-grid">
-                        <div>
-                            <h2><?php echo $lang === 'fr' ? 'Contactez IBN Group' : 'Contact IBN Group'; ?></h2>
-                            <p><?php echo $lang === 'fr' ? 'Pour toute demande d\'information sur les services, les formations ou les partenariats avec IBN Group.' : 'For any information about services, training, or partnerships with IBN Group.'; ?></p>
-                            <div class="contact-details">
-                                <div class="contact-detail">
-                                    <span>ðŸ“</span>
-                                    <div>
-                                        <div class="detail-title"><?php echo $lang === 'fr' ? 'Adresse' : 'Address'; ?></div>
-                                        <div class="detail-value">Bonamoussadi, Douala, Cameroun</div>
-                                    </div>
-                                </div>
-                                <div class="contact-detail">
-                                    <span>ðŸ“ž</span>
-                                    <div>
-                                        <div class="detail-title"><?php echo $lang === 'fr' ? 'TÃ©lÃ©phone' : 'Phone'; ?></div>
-                                        <div class="detail-value">+237 690128588 Â· +237 672746278</div>
-                                    </div>
-                                </div>
-                                <div class="contact-detail">
-                                    <span>âœ‰ï¸</span>
-                                    <div>
-                                        <div class="detail-title"><?php echo $lang === 'fr' ? 'Email' : 'Email'; ?></div>
-                                        <div class="detail-value">info@ibngroup.cm</div>
-                                    </div>
-                                </div>
-                                <div class="contact-detail">
-                                    <span>ðŸŒ</span>
-                                    <div>
-                                        <div class="detail-title"><?php echo $lang === 'fr' ? 'Site web' : 'Website'; ?></div>
-                                        <div class="detail-value">ibngroup.cm</div>
-                                    </div>
-                                </div>
-                                <div class="contact-detail">
-                                    <span>ðŸ”—</span>
-                                    <div>
-                                        <div class="detail-title">LinkedIn</div>
-                                        <div class="detail-value"><a href="<?php echo h($app['ibn_linkedin']); ?>" target="_blank" rel="noopener noreferrer" class="text-link-white">IBN Group</a></div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="contact-cta">
-                            <a href="/catalogue?track=sap" class="btn btn-outline-white btn-full">
-                                <?php echo $lang === 'fr' ? 'DÃ©couvrir le catalogue SAP' : 'Discover the SAP catalog'; ?> <span>â†’</span>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="ibn-disclaimer">
-            <div class="container">
-                <div class="disclaimer-card card bg-amber">
-                    <span>ðŸ›¡ï¸</span>
-                    <p><strong><?php echo $lang === 'fr' ? 'Informations vÃ©rifiÃ©es :' : 'Verified information:'; ?></strong> <?php echo $lang === 'fr' ? $L['ibnGroup']['noteContenuOfficiel'] : $L['ibnGroup']['noteContenuOfficiel']; ?></p>
-                </div>
-            </div>
-        </section>
-    </section>
+        </div>
+        <div class="notice-card mt-5">
+            <strong><?php echo $isEn ? 'Verified information:' : 'Informations vérifiées :'; ?></strong>
+            <?php echo h($L['ibnGroup']['noteContenuOfficiel']); ?>
+        </div>
+    </div>
+</section>
 
 <?php require_once __DIR__ . '/../includes/footer.php'; ?>
-
-

@@ -2,72 +2,81 @@
 declare(strict_types=1);
 
 $root = __DIR__;
-
 $uri = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
 $uri = rawurldecode($uri);
+$uri = $uri === '/' ? '/' : rtrim($uri, '/');
 
-if ($uri !== '/') {
-    $uri = rtrim($uri, '/');
-}
-
-$routes = [
-    '/' => 'index.php',
+$publicRoutes = [
+    '/' => 'pages/accueil.php',
     '/accueil' => 'pages/accueil.php',
-
     '/catalogue' => 'pages/catalogue.php',
-    '/sap' => 'pages/catalogue.php',
-    '/sap/catalogue' => 'pages/catalogue.php',
-    '/odoo' => 'pages/catalogue.php',
-    '/odoo/catalogue' => 'pages/catalogue.php',
-
     '/parcours' => 'pages/parcours.php',
-    '/sap/parcours' => 'pages/parcours.php',
-    '/odoo/parcours' => 'pages/parcours.php',
-
     '/formateurs' => 'pages/formateurs.php',
-    '/sap/formateurs' => 'pages/formateurs.php',
-    '/odoo/formateurs' => 'pages/formateurs.php',
-
     '/certifications' => 'pages/certifications.php',
-    '/sap/certifications' => 'pages/certifications.php',
-    '/odoo/certifications' => 'pages/certifications.php',
-
+    '/evaluation' => 'pages/evaluation.php',
     '/contact' => 'pages/contact.php',
     '/ibn-group' => 'pages/ibn-group.php',
+    '/api/chatbot' => 'api/chatbot.php',
+    '/api/contact' => 'api/contact.php',
 ];
 
-if (isset($routes[$uri])) {
-
-    if (str_starts_with($uri, '/sap')) {
-        $_GET['track'] = 'sap';
-    } elseif (str_starts_with($uri, '/odoo')) {
-        $_GET['track'] = 'odoo';
+$trackedPages = ['catalogue', 'parcours', 'formateurs', 'certifications', 'evaluation'];
+foreach (['sap', 'odoo'] as $trackName) {
+    foreach ($trackedPages as $pageName) {
+        $publicRoutes['/' . $trackName . '/' . $pageName] = 'pages/' . $pageName . '.php';
     }
+}
 
-    $target = $root . DIRECTORY_SEPARATOR . $routes[$uri];
+$adminRoutes = [
+    '/admin' => 'admin/index.php',
+    '/admin/login' => 'admin/login.php',
+    '/admin/logout' => 'admin/logout.php',
+    '/admin/demandes' => 'admin/demandes.php',
+    '/admin/formations' => 'admin/formations.php',
+];
 
-    if (is_file($target)) {
-        require $target;
-        exit;
+if (isset($publicRoutes[$uri])) {
+    if (preg_match('#^/(sap|odoo)(/|$)#', $uri, $matches)) {
+        $_GET['track'] = $matches[1];
     }
-
-    http_response_code(500);
-    echo 'Erreur : fichier de page introuvable.';
+    require $root . DIRECTORY_SEPARATOR . $publicRoutes[$uri];
     exit;
 }
 
-// Laisser PHP servir directement les CSS, JS, images et autres fichiers existants.
-$file = realpath($root . $uri);
-$archive = realpath($root . DIRECTORY_SEPARATOR . 'archive-nextjs');
+if (isset($adminRoutes[$uri])) {
+    require $root . DIRECTORY_SEPARATOR . $adminRoutes[$uri];
+    exit;
+}
 
-if (
-    $file !== false &&
-    is_file($file) &&
-    str_starts_with($file, $root . DIRECTORY_SEPARATOR) &&
-    ($archive === false || !str_starts_with($file, $archive . DIRECTORY_SEPARATOR))
-) {
+if (preg_match('#^/formation/([a-z0-9-]+)$#', $uri, $matches)) {
+    $_GET['slug'] = $matches[1];
+    require $root . DIRECTORY_SEPARATOR . 'pages/formation.php';
+    exit;
+}
+
+if ($uri === '/sap') {
+    header('Location: /sap/catalogue', true, 301);
+    exit;
+}
+if ($uri === '/odoo') {
+    header('Location: /odoo/catalogue', true, 301);
+    exit;
+}
+
+$relative = ltrim($uri, '/');
+$blockedPrefixes = ['config/', 'database/', 'includes/', 'pages/', 'api/', 'archive-nextjs/', 'node_modules/', '.git/', '.kilo/'];
+foreach ($blockedPrefixes as $prefix) {
+    if (str_starts_with($relative, $prefix)) {
+        http_response_code(404);
+        require $root . DIRECTORY_SEPARATOR . 'pages/404.php';
+        exit;
+    }
+}
+
+$file = realpath($root . DIRECTORY_SEPARATOR . $relative);
+if ($file !== false && is_file($file) && str_starts_with($file, $root . DIRECTORY_SEPARATOR)) {
     return false;
 }
 
 http_response_code(404);
-echo 'Page introuvable';
+require $root . DIRECTORY_SEPARATOR . 'pages/404.php';
