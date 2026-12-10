@@ -23,8 +23,8 @@ function t(string $key, array $lang): string {
     return is_string($value) ? $value : $key;
 }
 
-function h(string $s): string {
-    return htmlspecialchars($s, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+function h($s): string {
+    return htmlspecialchars((string)$s, ENT_QUOTES | ENT_HTML5, 'UTF-8');
 }
 
 function csrf_token(): string {

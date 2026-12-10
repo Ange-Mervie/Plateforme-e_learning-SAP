@@ -1,7 +1,7 @@
-<?php
+﻿<?php
 require_once __DIR__ . '/../config/app.php';
 require_once __DIR__ . '/../config/database.php';
-session_start();
+if (session_status() === PHP_SESSION_NONE) { session_start(); }
 $lang = current_lang();
 $L = load_lang($lang);
 $nav = $L['nav'];
