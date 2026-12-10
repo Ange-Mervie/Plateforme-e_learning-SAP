@@ -35,3 +35,5 @@ img { max-width: 100%; height: auto; display: block; }
 :root { --background:#ffffff; --foreground:#0f172a; --surface:#f3f6fa; --primary:#0879d9; --primary-dark:#0a6bc4; --navy:#102b4e; --navy-light:#16345e; --text-muted:#5b6b82; }
 
 .dropdown-menu{background:#102b4e;}.dropdown-menu .dropdown-item{color:#fff;}.dropdown-menu .dropdown-item:hover{background:#0879d9;color:#fff;}
+
+.dropdown-menu{background:#102b4e;}.dropdown-item{color:#fff;}.dropdown-item:hover{background:#0879d9;color:#fff;transition:.2s;}

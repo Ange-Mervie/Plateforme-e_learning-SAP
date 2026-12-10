@@ -24,7 +24,7 @@ $other = $lang === 'fr' ? 'en' : 'fr';
       <ul class="navbar-nav ms-auto align-items-lg-center">
         <li class="nav-item"><a class="nav-link" href="/">Accueil</a></li>
         <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">SAP Training</a>
+          <a class="nav-link dropdown-toggle" href="/catalogue?track=sap" data-bs-toggle="dropdown">SAP Training</a>
           <ul class="dropdown-menu">
             <li><a class="dropdown-item" href="/catalogue?track=sap">Catalogue SAP</a></li>
             <li><a class="dropdown-item" href="/formateurs">Formateurs</a></li>
@@ -33,7 +33,7 @@ $other = $lang === 'fr' ? 'en' : 'fr';
           </ul>
         </li>
         <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Odoo Training</a>
+          <a class="nav-link dropdown-toggle" href="/catalogue?track=odoo" data-bs-toggle="dropdown">Odoo Training</a>
           <ul class="dropdown-menu">
             <li><a class="dropdown-item" href="/catalogue?track=odoo">Catalogue Odoo</a></li>
             <li><a class="dropdown-item" href="/formateurs">Formateurs</a></li>
