@@ -72,7 +72,7 @@ $message = $field('message');
 $consentement = isset($payload['consentement']) && (string) $payload['consentement'] !== '' ? 1 : 0;
 
 $errors = [];
-if ($nom === '' || mb_strlen($nom) < 2) {
+if ($nom === '' || strlen($nom) < 2) {
     $errors['nom'] = $msg('Le nom est requis (2 caractères minimum).', 'Name is required (at least 2 characters).');
 }
 if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {

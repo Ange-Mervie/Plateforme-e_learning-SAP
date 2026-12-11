@@ -4,16 +4,15 @@ require_once __DIR__ . '/../includes/data.php';
 
 $lang = current_lang();
 $isEn = $lang === 'en';
+$L = load_lang($lang);
 $query = trim((string) ($_GET['q'] ?? ''));
 $trackParam = isset($_GET['track']) ? (string) $_GET['track'] : '';
 $track = $trackParam === 'odoo' ? 'odoo' : 'sap';
 if ($trackParam !== 'sap' && $trackParam !== 'odoo' && $query !== '' && stripos($query, 'odoo') !== false) {
     $track = 'odoo';
 }
-$pageTitle = $isEn ? 'Training catalog' : 'Catalogue des formations';
-$pageDescription = $isEn
-    ? 'Browse SAP and Odoo courses by domain, level, duration and lab availability.'
-    : 'Parcourez les formations SAP et Odoo par domaine, niveau, durée et disponibilité des labs.';
+$pageTitle = $L['catalogue']['title'];
+$pageDescription = $L['catalogue']['subtitle'];
 
 require_once __DIR__ . '/../includes/header.php';
 
@@ -82,11 +81,16 @@ usort($filtered, static function (array $a, array $b) use ($sort, $lang): int {
 
 $selectedTrainer = $trainerSlug !== '' ? elevate_trainer($trainerSlug) : null;
 $resetUrl = '/catalogue?track=' . $track;
+
+// Track-specific hero background images
+$heroBgImage = $track === 'odoo' 
+    ? '/assets/images/hero-certifications.jpg' 
+    : '/assets/images/hero-catalogue.jpg';
 ?>
-<section class="page-hero page-hero-catalogue">
+<section class="page-hero page-hero-catalogue" style="background-image: linear-gradient(135deg, rgba(8, 28, 54, 0.92), rgba(13, 42, 77, 0.88)), url('<?php echo h($heroBgImage); ?>'); background-size: cover; background-position: center;">
     <div class="container">
         <nav class="breadcrumb-light" aria-label="Breadcrumb">
-            <a href="/"><?php echo h($nav['home']); ?></a>
+            <a href="/"><?php echo h($L['nav']['home']); ?></a>
             <span>/</span>
             <span><?php echo h($L['catalogue']['title']); ?></span>
         </nav>
@@ -96,7 +100,7 @@ $resetUrl = '/catalogue?track=' . $track;
                 <h1><?php echo h($L['catalogue']['title']); ?></h1>
                 <p><?php echo h($L['catalogue']['subtitle']); ?></p>
             </div>
-            <div class="track-switch" role="group" aria-label="<?php echo $isEn ? 'Choose a track' : 'Choisir un parcours'; ?>">
+            <div class="track-switch" role="group" aria-label="<?php echo $L['catalogue']['trackLabel']; ?>">
                 <a href="/sap/catalogue" class="<?php echo $track === 'sap' ? 'active' : ''; ?>"><?php echo h($L['nav']['sapTraining']); ?></a>
                 <a href="/odoo/catalogue" class="<?php echo $track === 'odoo' ? 'active' : ''; ?>"><?php echo h($L['nav']['odooTraining']); ?></a>
             </div>
@@ -120,9 +124,9 @@ $resetUrl = '/catalogue?track=' . $track;
 
                     <?php if ($selectedTrainer): ?>
                     <div class="filter-note">
-                        <span><?php echo $isEn ? 'Trainer' : 'Formateur'; ?></span>
+                        <span><?php echo h($L['catalogue']['trainer']); ?></span>
                         <strong><?php echo h($selectedTrainer['name']); ?></strong>
-                        <a href="<?php echo h($resetUrl); ?>" aria-label="<?php echo $isEn ? 'Remove trainer filter' : 'Retirer le filtre formateur'; ?>">×</a>
+                        <a href="<?php echo h($resetUrl); ?>" aria-label="<?php echo h($L['catalogue']['removeTrainerFilter']); ?>">×</a>
                     </div>
                     <?php endif; ?>
 
@@ -147,10 +151,10 @@ $resetUrl = '/catalogue?track=' . $track;
                     </fieldset>
 
                     <fieldset class="filter-group">
-                        <legend><?php echo $isEn ? 'Practical options' : 'Options pratiques'; ?></legend>
+                        <legend><?php echo h($L['catalogue']['practicalOptions']); ?></legend>
                         <label class="filter-option">
                             <input type="checkbox" name="lab" value="1" <?php echo $labOnly ? 'checked' : ''; ?> data-auto-submit>
-                            <span><?php echo $isEn ? 'Lab included' : 'Lab inclus'; ?></span>
+                            <span><?php echo h($L['catalogue']['labIncluded']); ?></span>
                         </label>
                     </fieldset>
                 </aside>
@@ -158,16 +162,16 @@ $resetUrl = '/catalogue?track=' . $track;
                 <div class="catalogue-content">
                     <div class="catalogue-toolbar">
                         <div class="catalogue-search">
-                            <label class="visually-hidden" for="catalogue-q"><?php echo $isEn ? 'Search' : 'Rechercher'; ?></label>
+                            <label class="visually-hidden" for="catalogue-q"><?php echo h($L['catalogue']['searchLabel']); ?></label>
                             <input id="catalogue-q" type="search" name="q" value="<?php echo h($query); ?>" placeholder="<?php echo h($L['catalogue']['searchPlaceholder']); ?>">
-                            <button type="submit" class="btn btn-elevate"><?php echo $isEn ? 'Search' : 'Chercher'; ?></button>
+                            <button type="submit" class="btn btn-elevate"><?php echo h($L['catalogue']['searchButton']); ?></button>
                         </div>
                         <div class="catalogue-sort">
-                            <label for="catalogue-sort"><?php echo $isEn ? 'Sort by' : 'Trier par'; ?></label>
+                            <label for="catalogue-sort"><?php echo h($L['catalogue']['sortLabel']); ?></label>
                             <select id="catalogue-sort" name="sort" data-auto-submit>
-                                <option value="relevance" <?php echo $sort === 'relevance' ? 'selected' : ''; ?>><?php echo $isEn ? 'Title' : 'Titre'; ?></option>
-                                <option value="duration" <?php echo $sort === 'duration' ? 'selected' : ''; ?>><?php echo $isEn ? 'Duration' : 'Durée'; ?></option>
-                                <option value="level" <?php echo $sort === 'level' ? 'selected' : ''; ?>><?php echo $isEn ? 'Level' : 'Niveau'; ?></option>
+                                <option value="relevance" <?php echo $sort === 'relevance' ? 'selected' : ''; ?>><?php echo h($L['catalogue']['sortTitle']); ?></option>
+                                <option value="duration" <?php echo $sort === 'duration' ? 'selected' : ''; ?>><?php echo h($L['catalogue']['sortDuration']); ?></option>
+                                <option value="level" <?php echo $sort === 'level' ? 'selected' : ''; ?>><?php echo h($L['catalogue']['sortLevel']); ?></option>
                             </select>
                         </div>
                     </div>
@@ -210,7 +214,7 @@ $resetUrl = '/catalogue?track=' . $track;
                                     <h3><a href="/formation/<?php echo h($course['slug']); ?>"><?php echo h($courseTitle); ?></a></h3>
                                     <p><?php echo h(elevate_course_summary($course, $lang)); ?></p>
                                     <?php if ($trainer): ?>
-                                    <p class="course-trainer"><?php echo $isEn ? 'With' : 'Avec'; ?> <?php echo h($trainer['name']); ?></p>
+                                    <p class="course-trainer"><?php echo h($L['catalogue']['withTrainer']); ?> <?php echo h($trainer['name']); ?></p>
                                     <?php endif; ?>
                                     <a class="text-link" href="/formation/<?php echo h($course['slug']); ?>"><?php echo h($L['catalogue']['discover']); ?> →</a>
                                 </div>

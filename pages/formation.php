@@ -45,14 +45,14 @@ if ($trainer) {
                     <span class="hero-pill"><?php echo h($course['module']); ?></span>
                     <span class="hero-pill"><?php echo h(elevate_level_label($course['level'], $lang)); ?></span>
                     <span class="hero-pill"><?php echo h((string) $course['durationHours']); ?> h</span>
-                    <?php if (!empty($course['labIncluded'])): ?><span class="hero-pill"><?php echo $isEn ? 'Lab included' : 'Lab inclus'; ?></span><?php endif; ?>
+                    <?php if (!empty($course['labIncluded'])): ?><span class="hero-pill"><?php echo h($L['formation']['labIncluded']); ?></span><?php endif; ?>
                 </div>
                 <h1><?php echo h($courseTitle); ?></h1>
                 <p class="course-hero-summary"><?php echo h(elevate_course_summary($course, $lang)); ?></p>
                 <div class="d-flex flex-wrap gap-3">
-                    <a href="<?php echo h($contactUrl); ?>" class="btn btn-elevate btn-lg"><?php echo $isEn ? 'Ask about this course' : 'Poser une question'; ?></a>
+                    <a href="<?php echo h($contactUrl); ?>" class="btn btn-elevate btn-lg"><?php echo h($L['formation']['askAboutCourse']); ?></a>
                     <?php if ($exam): ?>
-                    <a href="/evaluation?module=<?php echo urlencode($course['slug']); ?>&track=<?php echo h($course['track']); ?>" class="btn btn-elevate-outline btn-lg"><?php echo $isEn ? 'Take the mock exam' : 'Passer l’examen blanc'; ?></a>
+                    <a href="/evaluation?module=<?php echo urlencode($course['slug']); ?>&track=<?php echo h($course['track']); ?>" class="btn btn-elevate-outline btn-lg"><?php echo h($L['formation']['takeMockExam']); ?></a>
                     <?php endif; ?>
                 </div>
             </div>
@@ -77,7 +77,7 @@ if ($trainer) {
         <div class="row g-5">
             <div class="col-lg-8">
                 <div class="content-card">
-                    <h2><?php echo $isEn ? 'Course objectives' : 'Objectifs de la formation'; ?></h2>
+                    <h2><?php echo h($L['formation']['courseObjectives']); ?></h2>
                     <ul class="check-list">
                         <?php foreach ($objectives as $objective): ?>
                         <li><?php echo h($objective); ?></li>
@@ -87,7 +87,7 @@ if ($trainer) {
 
                 <?php if ($prerequisites): ?>
                 <div class="content-card">
-                    <h2><?php echo $isEn ? 'Prerequisites' : 'Prérequis'; ?></h2>
+                    <h2><?php echo h($L['formation']['prerequisites']); ?></h2>
                     <ul class="check-list check-list-neutral">
                         <?php foreach ($prerequisites as $prerequisite): ?>
                         <li><?php echo h($prerequisite); ?></li>
@@ -97,7 +97,7 @@ if ($trainer) {
                 <?php endif; ?>
 
                 <div class="content-card">
-                    <h2><?php echo $isEn ? 'Program' : 'Programme'; ?></h2>
+                    <h2><?php echo h($L['formation']['program']); ?></h2>
                     <?php foreach ($course['sections'] as $sectionIndex => $section): ?>
                     <div class="program-section">
                         <h3>
@@ -118,7 +118,7 @@ if ($trainer) {
 
                 <?php if ($parcoursList): ?>
                 <div class="content-card">
-                    <h2><?php echo $isEn ? 'This course is part of' : 'Cette formation fait partie de'; ?></h2>
+                    <h2><?php echo h($L['formation']['partOfPaths']); ?></h2>
                     <div class="row g-3">
                         <?php foreach ($parcoursList as $path): ?>
                         <div class="col-md-6">
@@ -136,32 +136,32 @@ if ($trainer) {
             <div class="col-lg-4">
                 <aside class="course-sidebar">
                     <div class="course-sidebar-card">
-                        <h2><?php echo $isEn ? 'At a glance' : 'En bref'; ?></h2>
+                        <h2><?php echo h($L['formation']['atAGlance']); ?></h2>
                         <dl>
-                            <div><dt><?php echo $isEn ? 'Track' : 'Parcours'; ?></dt><dd><?php echo h(elevate_track_label($course['track'], $lang)); ?></dd></div>
-                            <div><dt><?php echo $isEn ? 'Module' : 'Module'; ?></dt><dd><?php echo h($course['module']); ?></dd></div>
-                            <div><dt><?php echo $isEn ? 'Level' : 'Niveau'; ?></dt><dd><?php echo h(elevate_level_label($course['level'], $lang)); ?></dd></div>
-                            <div><dt><?php echo $isEn ? 'Duration' : 'Durée'; ?></dt><dd><?php echo h((string) $course['durationHours']); ?> h</dd></div>
-                            <div><dt><?php echo $isEn ? 'Lab' : 'Lab'; ?></dt><dd><?php echo !empty($course['labIncluded']) ? ($isEn ? 'Included' : 'Inclus') : ($isEn ? 'Optional' : 'Selon programme'); ?></dd></div>
+                            <div><dt><?php echo h($L['formation']['trackLabel']); ?></dt><dd><?php echo h(elevate_track_label($course['track'], $lang)); ?></dd></div>
+                            <div><dt><?php echo h($L['formation']['moduleLabel']); ?></dt><dd><?php echo h($course['module']); ?></dd></div>
+                            <div><dt><?php echo h($L['formation']['levelLabel']); ?></dt><dd><?php echo h(elevate_level_label($course['level'], $lang)); ?></dd></div>
+                            <div><dt><?php echo h($L['formation']['durationLabel']); ?></dt><dd><?php echo h((string) $course['durationHours']); ?> h</dd></div>
+                            <div><dt><?php echo h($L['formation']['labLabel']); ?></dt><dd><?php echo !empty($course['labIncluded']) ? h($L['formation']['included']) : h($L['formation']['optional']); ?></dd></div>
                         </dl>
                         <?php if ($trainer): ?>
                         <div class="sidebar-trainer">
                             <img src="<?php echo h($trainer['photo']); ?>" alt="<?php echo h($trainer['name']); ?>" loading="lazy">
                             <div>
-                                <span><?php echo $isEn ? 'Trainer' : 'Formateur'; ?></span>
+                                <span><?php echo h($L['formation']['trainerLabel']); ?></span>
                                 <strong><?php echo h($trainer['name']); ?></strong>
                                 <small><?php echo h($isEn ? ($trainer['titleEn'] ?? $trainer['title']) : $trainer['title']); ?></small>
                             </div>
                         </div>
                         <?php endif; ?>
-                        <a href="<?php echo h($contactUrl); ?>" class="btn btn-elevate w-100"><?php echo $isEn ? 'Contact a trainer' : 'Contacter un formateur'; ?></a>
-                        <p class="small-text mt-3"><?php echo $isEn ? 'No price is displayed online. Scope and terms are confirmed after discussion.' : 'Aucun prix n’est affiché en ligne. Le périmètre et les conditions sont confirmés après échange.'; ?></p>
+                        <a href="<?php echo h($contactUrl); ?>" class="btn btn-elevate w-100"><?php echo h($L['formation']['contactTrainer']); ?></a>
+                        <p class="small-text mt-3"><?php echo h($L['formation']['noPriceOnline']); ?></p>
                     </div>
                     <?php if ($exam): ?>
                     <div class="course-sidebar-card course-sidebar-accent">
-                        <h2><?php echo $isEn ? 'Test yourself' : 'Testez-vous'; ?></h2>
-                        <p><?php echo $isEn ? 'Take a free mock exam on this topic and read the explanations.' : 'Passez un examen blanc gratuit sur ce sujet et consultez les explications.'; ?></p>
-                        <a href="/evaluation?module=<?php echo urlencode($course['slug']); ?>&track=<?php echo h($course['track']); ?>" class="btn btn-light w-100"><?php echo $isEn ? 'Start mock exam' : 'Commencer l’examen'; ?></a>
+                        <h2><?php echo h($L['formation']['testYourself']); ?></h2>
+                        <p><?php echo h($L['formation']['testYourselfDesc']); ?></p>
+                        <a href="/evaluation?module=<?php echo urlencode($course['slug']); ?>&track=<?php echo h($course['track']); ?>" class="btn btn-light w-100"><?php echo h($L['formation']['startMockExam']); ?></a>
                     </div>
                     <?php endif; ?>
                 </aside>

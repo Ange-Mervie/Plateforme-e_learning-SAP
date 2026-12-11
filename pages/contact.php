@@ -4,10 +4,9 @@ require_once __DIR__ . '/../includes/data.php';
 
 $lang = current_lang();
 $isEn = $lang === 'en';
-$pageTitle = $isEn ? 'Contact a trainer' : 'Contacter un formateur';
-$pageDescription = $isEn
-    ? 'Describe your SAP or Odoo training goal. ELEVATE By IBN will reply with a realistic next step.'
-    : 'Décrivez votre objectif de formation SAP ou Odoo. ELEVATE By IBN vous répondra avec une prochaine étape réaliste.';
+$L = load_lang($lang);
+$pageTitle = $L['contact']['title'];
+$pageDescription = $L['contact']['subtitle'];
 
 require_once __DIR__ . '/../includes/header.php';
 
@@ -24,14 +23,14 @@ $hasError = isset($_GET['error']);
 $courses = elevate_courses();
 $trainers = elevate_trainers();
 ?>
-<section class="page-hero page-hero-contact">
+<section class="page-hero page-hero-contact" style="background-image: linear-gradient(135deg, rgba(8, 28, 54, 0.92), rgba(13, 42, 77, 0.88)), url('/assets/images/WhatsApp Image 2026-11-11 at 15.56.36 copy.jpeg'); background-size: cover; background-position: center;">
     <div class="container">
         <nav class="breadcrumb-light" aria-label="Breadcrumb">
             <a href="/"><?php echo h($nav['home']); ?></a>
             <span>/</span>
             <span><?php echo h($L['contact']['title']); ?></span>
         </nav>
-        <span class="eyebrow eyebrow-light"><?php echo $isEn ? 'Human support' : 'Accompagnement humain'; ?></span>
+        <span class="eyebrow eyebrow-light"><?php echo h($L['contact_page']['humanSupport']); ?></span>
         <h1><?php echo h($L['contact']['title']); ?></h1>
         <p><?php echo h($L['contact']['subtitle']); ?></p>
     </div>
@@ -49,13 +48,13 @@ $trainers = elevate_trainers();
                     <p class="success-reference"><?php echo h($L['contact_form']['requestNumber']); ?> : <strong><?php echo h($sentReference); ?></strong></p>
                     <div class="d-flex flex-wrap gap-2">
                         <a href="/catalogue" class="btn btn-elevate"><?php echo h($L['contact_form']['back']); ?></a>
-                        <a href="/contact" class="btn btn-elevate-outline"><?php echo $isEn ? 'Send another request' : 'Envoyer une autre demande'; ?></a>
+                        <a href="/contact" class="btn btn-elevate-outline"><?php echo h($L['contact_page']['sendAnother']); ?></a>
                     </div>
                 </div>
                 <?php else: ?>
                 <?php if ($hasError): ?>
                 <div class="alert alert-danger" role="alert">
-                    <?php echo $isEn ? 'The request could not be saved. Please check the fields and try again.' : 'La demande n’a pas pu être enregistrée. Vérifiez les champs et réessayez.'; ?>
+                    <?php echo h($L['contact_page']['saveError']); ?>
                 </div>
                 <?php endif; ?>
 
@@ -64,7 +63,7 @@ $trainers = elevate_trainers();
                       data-success-message="<?php echo h($L['contact_form']['successMessage']); ?>"
                       data-request-label="<?php echo h($L['contact_form']['requestNumber']); ?>"
                       data-back-label="<?php echo h($L['contact_form']['back']); ?>"
-                      data-again-label="<?php echo $isEn ? 'Send another request' : 'Envoyer une autre demande'; ?>">
+                      data-again-label="<?php echo h($L['contact_page']['sendAnother']); ?>">
                     <?php echo csrf_field(); ?>
                     <div class="hp-field" aria-hidden="true">
                         <label for="website">Website</label>
@@ -89,7 +88,7 @@ $trainers = elevate_trainers();
                             <div class="col-md-6">
                                 <label class="form-label" for="situation"><?php echo h($L['contact_form']['situation']); ?></label>
                                 <select class="form-select" id="situation" name="situation" required>
-                                    <option value=""><?php echo $isEn ? 'Select' : 'Sélectionner'; ?></option>
+                                    <option value=""><?php echo h($L['contact_page']['select']); ?></option>
                                     <?php foreach ($L['contact_form']['situations'] as $option): ?>
                                     <option value="<?php echo h($option); ?>"><?php echo h($option); ?></option>
                                     <?php endforeach; ?>
@@ -101,7 +100,7 @@ $trainers = elevate_trainers();
                             </div>
                             <div class="col-md-6">
                                 <label class="form-label" for="pays"><?php echo h($L['contact_form']['pays']); ?></label>
-                                <input class="form-control" id="pays" name="pays" type="text" value="<?php echo $isEn ? 'Cameroon' : 'Cameroun'; ?>" autocomplete="country-name">
+                                <input class="form-control" id="pays" name="pays" type="text" value="<?php echo h($L['contact_page']['countryDefault']); ?>" autocomplete="country-name">
                             </div>
                         </div>
                     </fieldset>
@@ -112,7 +111,7 @@ $trainers = elevate_trainers();
                             <div class="col-md-6">
                                 <label class="form-label" for="formation"><?php echo h($L['contact_form']['formationLabel']); ?></label>
                                 <select class="form-select" id="formation" name="formation" required>
-                                    <option value=""><?php echo $isEn ? 'Select a course' : 'Sélectionner une formation'; ?></option>
+                                    <option value=""><?php echo h($L['contact_page']['selectCourse']); ?></option>
                                     <?php foreach (['sap', 'odoo'] as $trackName): ?>
                                     <optgroup label="<?php echo h(elevate_track_label($trackName, $lang)); ?>">
                                         <?php foreach ($courses as $course): ?>
@@ -123,7 +122,7 @@ $trainers = elevate_trainers();
                                         <?php endforeach; ?>
                                     </optgroup>
                                     <?php endforeach; ?>
-                                    <option value="autre" <?php echo ($formationParam !== '' && !$prefilledCourse) ? 'selected' : ''; ?>><?php echo $isEn ? 'Other / not sure yet' : 'Autre / pas encore décidé'; ?></option>
+                                    <option value="autre" <?php echo ($formationParam !== '' && !$prefilledCourse) ? 'selected' : ''; ?>><?php echo h($L['contact_page']['otherNotSure']); ?></option>
                                 </select>
                             </div>
                             <div class="col-md-6">
@@ -133,7 +132,7 @@ $trainers = elevate_trainers();
                             <div class="col-md-6">
                                 <label class="form-label" for="formateur"><?php echo h($L['contact_form']['formateurLabel']); ?></label>
                                 <select class="form-select" id="formateur" name="formateur">
-                                    <option value=""><?php echo $isEn ? 'No preference' : 'Sans préférence'; ?></option>
+                                    <option value=""><?php echo h($L['contact_page']['noPreference']); ?></option>
                                     <?php foreach ($trainers as $trainer): ?>
                                     <option value="<?php echo h($trainer['slug']); ?>" <?php echo $trainerParam === $trainer['slug'] ? 'selected' : ''; ?>><?php echo h($trainer['name']); ?></option>
                                     <?php endforeach; ?>
@@ -142,7 +141,7 @@ $trainers = elevate_trainers();
                             <div class="col-md-6">
                                 <label class="form-label" for="niveau"><?php echo h($L['contact_form']['niveau']); ?></label>
                                 <select class="form-select" id="niveau" name="niveau" required>
-                                    <option value=""><?php echo $isEn ? 'Select' : 'Sélectionner'; ?></option>
+                                    <option value=""><?php echo h($L['contact_page']['select']); ?></option>
                                     <?php foreach ($L['contact_form']['niveaux'] as $option): ?>
                                     <option value="<?php echo h($option); ?>"><?php echo h($option); ?></option>
                                     <?php endforeach; ?>
@@ -157,7 +156,7 @@ $trainers = elevate_trainers();
                             <div class="col-md-6">
                                 <label class="form-label" for="objectif"><?php echo h($L['contact_form']['objectif']); ?></label>
                                 <select class="form-select" id="objectif" name="objectif" required>
-                                    <option value=""><?php echo $isEn ? 'Select' : 'Sélectionner'; ?></option>
+                                    <option value=""><?php echo h($L['contact_page']['select']); ?></option>
                                     <?php foreach ($L['contact_form']['objectifs'] as $option): ?>
                                     <option value="<?php echo h($option); ?>"><?php echo h($option); ?></option>
                                     <?php endforeach; ?>
@@ -166,7 +165,7 @@ $trainers = elevate_trainers();
                             <div class="col-md-6">
                                 <label class="form-label" for="mode"><?php echo h($L['contact_form']['mode']); ?></label>
                                 <select class="form-select" id="mode" name="mode" required>
-                                    <option value=""><?php echo $isEn ? 'Select' : 'Sélectionner'; ?></option>
+                                    <option value=""><?php echo h($L['contact_page']['select']); ?></option>
                                     <?php foreach ($L['contact_form']['modes'] as $option): ?>
                                     <option value="<?php echo h($option); ?>"><?php echo h($option); ?></option>
                                     <?php endforeach; ?>
@@ -175,7 +174,7 @@ $trainers = elevate_trainers();
                             <div class="col-md-6">
                                 <label class="form-label" for="disponibilite"><?php echo h($L['contact_form']['disponibilite']); ?></label>
                                 <select class="form-select" id="disponibilite" name="disponibilite" required>
-                                    <option value=""><?php echo $isEn ? 'Select' : 'Sélectionner'; ?></option>
+                                    <option value=""><?php echo h($L['contact_page']['select']); ?></option>
                                     <?php foreach ($L['contact_form']['disponibilites'] as $option): ?>
                                     <option value="<?php echo h($option); ?>"><?php echo h($option); ?></option>
                                     <?php endforeach; ?>
@@ -188,7 +187,7 @@ $trainers = elevate_trainers();
                             <div class="col-md-6">
                                 <label class="form-label" for="deja_utilise_sap"><?php echo h($L['contact_form']['dejaUtiliseSAP']); ?></label>
                                 <select class="form-select" id="deja_utilise_sap" name="deja_utilise_sap" required>
-                                    <option value=""><?php echo $isEn ? 'Select' : 'Sélectionner'; ?></option>
+                                    <option value=""><?php echo h($L['contact_page']['select']); ?></option>
                                     <?php foreach ($L['contact_form']['ouiNon'] as $option): ?>
                                     <option value="<?php echo h($option); ?>"><?php echo h($option); ?></option>
                                     <?php endforeach; ?>
@@ -197,7 +196,7 @@ $trainers = elevate_trainers();
                             <div class="col-md-6">
                                 <label class="form-label" for="deja_formation_sap"><?php echo h($L['contact_form']['dejaFormationSAP']); ?></label>
                                 <select class="form-select" id="deja_formation_sap" name="deja_formation_sap" required>
-                                    <option value=""><?php echo $isEn ? 'Select' : 'Sélectionner'; ?></option>
+                                    <option value=""><?php echo h($L['contact_page']['select']); ?></option>
                                     <?php foreach ($L['contact_form']['ouiNon'] as $option): ?>
                                     <option value="<?php echo h($option); ?>"><?php echo h($option); ?></option>
                                     <?php endforeach; ?>
@@ -226,18 +225,18 @@ $trainers = elevate_trainers();
 
             <div class="col-lg-4">
                 <aside class="contact-aside">
-                    <h2><?php echo $isEn ? 'What happens next?' : 'Et ensuite ?'; ?></h2>
+                    <h2><?php echo h($L['contact_page']['whatNext']); ?></h2>
                     <ol>
-                        <li><?php echo $isEn ? 'Your request is recorded with a reference number.' : 'Votre demande est enregistrée avec un numéro de référence.'; ?></li>
-                        <li><?php echo $isEn ? 'A team member reviews your goal and current level.' : 'Un membre de l’équipe examine votre objectif et votre niveau.'; ?></li>
-                        <li><?php echo $isEn ? 'We contact you to clarify the format, pace and next steps.' : 'Nous vous contactons pour préciser le format, le rythme et les prochaines étapes.'; ?></li>
+                        <li><?php echo h($L['contact_page']['step1']); ?></li>
+                        <li><?php echo h($L['contact_page']['step2']); ?></li>
+                        <li><?php echo h($L['contact_page']['step3']); ?></li>
                     </ol>
                     <div class="contact-aside-box">
-                        <strong><?php echo $isEn ? 'Direct contact' : 'Contact direct'; ?></strong>
+                        <strong><?php echo h($L['contact_page']['directContact']); ?></strong>
                         <a href="mailto:<?php echo h($app['support_email']); ?>"><?php echo h($app['support_email']); ?></a>
                         <a href="tel:<?php echo h(preg_replace('/\s+/', '', $app['support_phone'])); ?>"><?php echo h($app['support_phone']); ?></a>
                     </div>
-                    <p class="small-text"><?php echo $isEn ? 'We do not display prices online. The scope and terms are confirmed after discussion.' : 'Nous n’affichons pas de prix en ligne. Le périmètre et les conditions sont confirmés après échange.'; ?></p>
+                    <p class="small-text"><?php echo h($L['contact_page']['noPrices']); ?></p>
                 </aside>
             </div>
         </div>

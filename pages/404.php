@@ -7,20 +7,21 @@ if (!headers_sent()) {
 }
 $lang = current_lang();
 $isEn = $lang === 'en';
-$pageTitle = $isEn ? 'Page not found' : 'Page introuvable';
-$pageDescription = $isEn ? 'The requested page could not be found.' : 'La page demandée est introuvable.';
+$L = load_lang($lang);
+$pageTitle = $L['error_404']['title'];
+$pageDescription = $L['error_404']['description'];
 require_once __DIR__ . '/../includes/header.php';
 ?>
 <section class="section">
     <div class="container">
         <div class="error-page">
             <span class="error-code">404</span>
-            <h1><?php echo $isEn ? 'This page does not exist.' : 'Cette page n’existe pas.'; ?></h1>
-            <p><?php echo $isEn ? 'The link may be outdated, or the course may have moved.' : 'Le lien est peut-être obsolète ou la formation a été déplacée.'; ?></p>
+            <h1><?php echo $L['error_404']['notExist']; ?></h1>
+            <p><?php echo $L['error_404']['outdated']; ?></p>
             <div class="d-flex flex-wrap justify-content-center gap-2">
-                <a href="/" class="btn btn-elevate"><?php echo $isEn ? 'Back home' : 'Retour à l’accueil'; ?></a>
-                <a href="/catalogue" class="btn btn-elevate-outline"><?php echo $isEn ? 'Browse courses' : 'Voir le catalogue'; ?></a>
-                <a href="/contact" class="btn btn-elevate-outline"><?php echo $isEn ? 'Contact us' : 'Nous contacter'; ?></a>
+                <a href="/" class="btn btn-elevate"><?php echo $L['error_404']['backHome']; ?></a>
+                <a href="/catalogue" class="btn btn-elevate-outline"><?php echo $L['error_404']['browseCourses']; ?></a>
+                <a href="/contact" class="btn btn-elevate-outline"><?php echo $L['error_404']['contactUs']; ?></a>
             </div>
         </div>
     </div>

@@ -4,16 +4,15 @@ require_once __DIR__ . '/../includes/data.php';
 
 $lang = current_lang();
 $isEn = $lang === 'en';
+$L = load_lang($lang);
 $track = isset($_GET['track']) && $_GET['track'] === 'odoo' ? 'odoo' : 'sap';
-$pageTitle = $isEn ? 'Our trainers' : 'Nos formateurs';
-$pageDescription = $isEn
-    ? 'Meet the SAP and Odoo trainers who design and deliver ELEVATE By IBN courses.'
-    : 'Découvrez les formateurs SAP et Odoo qui conçoivent et animent les formations ELEVATE By IBN.';
+$pageTitle = $L['formateurs']['title'];
+$pageDescription = $L['formateurs']['subtitle'];
 
 require_once __DIR__ . '/../includes/header.php';
 $trainers = elevate_trainers();
 ?>
-<section class="page-hero page-hero-trainers">
+<section class="page-hero page-hero-trainers" style="background-image: linear-gradient(135deg, rgba(8, 28, 54, 0.92), rgba(13, 42, 77, 0.88)), url('/assets/images/ibn-group-team.jpeg'); background-size: cover; background-position: center;">
     <div class="container">
         <nav class="breadcrumb-light" aria-label="Breadcrumb">
             <a href="/"><?php echo h($nav['home']); ?></a>
@@ -26,7 +25,7 @@ $trainers = elevate_trainers();
                 <h1><?php echo h($L['formateurs']['title']); ?></h1>
                 <p><?php echo h($L['formateurs']['subtitle']); ?></p>
             </div>
-            <div class="track-switch" role="group" aria-label="<?php echo $isEn ? 'Choose a track' : 'Choisir un parcours'; ?>">
+            <div class="track-switch" role="group" aria-label="<?php echo $L['catalogue']['trackLabel']; ?>">
                 <a href="/sap/formateurs" class="<?php echo $track === 'sap' ? 'active' : ''; ?>"><?php echo h($L['nav']['sapTraining']); ?></a>
                 <a href="/odoo/formateurs" class="<?php echo $track === 'odoo' ? 'active' : ''; ?>"><?php echo h($L['nav']['odooTraining']); ?></a>
             </div>
@@ -47,7 +46,7 @@ $trainers = elevate_trainers();
                 <article class="trainer-card">
                     <div class="trainer-photo">
                         <img src="<?php echo h($trainer['photo']); ?>" alt="<?php echo h($trainer['name']); ?>" loading="lazy">
-                        <span><?php echo $isEn ? 'Trainer · IBN Group' : 'Formateur · IBN Group'; ?></span>
+                        <span><?php echo h($L['formateurs']['trainerBadge']); ?></span>
                     </div>
                     <div class="trainer-body">
                         <h2><?php echo h($trainer['name']); ?></h2>
@@ -58,7 +57,7 @@ $trainers = elevate_trainers();
                             <span><?php echo h($specialty); ?></span>
                             <?php endforeach; ?>
                         </div>
-                        <h3 class="trainer-courses-title"><?php echo $isEn ? 'Courses' : 'Formations'; ?></h3>
+                        <h3 class="trainer-courses-title"><?php echo h($L['formateurs']['coursesLabel']); ?></h3>
                         <ul class="trainer-course-list">
                             <?php foreach ($trainerCourses as $course): ?>
                             <li><a href="/formation/<?php echo h($course['slug']); ?>"><?php echo h(elevate_course_title($course, $lang)); ?></a></li>

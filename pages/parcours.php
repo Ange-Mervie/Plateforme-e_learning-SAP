@@ -4,16 +4,15 @@ require_once __DIR__ . '/../includes/data.php';
 
 $lang = current_lang();
 $isEn = $lang === 'en';
+$L = load_lang($lang);
 $track = isset($_GET['track']) && $_GET['track'] === 'odoo' ? 'odoo' : 'sap';
-$pageTitle = $isEn ? 'Learning paths' : 'Parcours de formation';
-$pageDescription = $isEn
-    ? 'Structured SAP and Odoo learning paths, from fundamentals to consultant-level modules.'
-    : 'Parcours SAP et Odoo structurés, des fondamentaux aux modules de niveau consultant.';
+$pageTitle = $L['parcours']['title'];
+$pageDescription = $L['parcours']['subtitle'];
 
 require_once __DIR__ . '/../includes/header.php';
 $paths = elevate_parcours_by_track($track);
 ?>
-<section class="page-hero page-hero-paths">
+<section class="page-hero page-hero-paths" style="background-image: linear-gradient(135deg, rgba(8, 28, 54, 0.92), rgba(13, 42, 77, 0.88)), url('/assets/images/hero-parcours.jpg'); background-size: cover; background-position: center;">
     <div class="container">
         <nav class="breadcrumb-light" aria-label="Breadcrumb">
             <a href="/"><?php echo h($nav['home']); ?></a>
@@ -26,7 +25,7 @@ $paths = elevate_parcours_by_track($track);
                 <h1><?php echo h($L['parcours']['title']); ?></h1>
                 <p><?php echo h($L['parcours']['subtitle']); ?></p>
             </div>
-            <div class="track-switch" role="group" aria-label="<?php echo $isEn ? 'Choose a track' : 'Choisir un parcours'; ?>">
+            <div class="track-switch" role="group" aria-label="<?php echo $L['catalogue']['trackLabel']; ?>">
                 <a href="/sap/parcours" class="<?php echo $track === 'sap' ? 'active' : ''; ?>"><?php echo h($L['nav']['sapTraining']); ?></a>
                 <a href="/odoo/parcours" class="<?php echo $track === 'odoo' ? 'active' : ''; ?>"><?php echo h($L['nav']['odooTraining']); ?></a>
             </div>
@@ -37,11 +36,11 @@ $paths = elevate_parcours_by_track($track);
 <section class="section">
     <div class="container">
         <div class="section-heading">
-            <span class="eyebrow"><?php echo $isEn ? 'Recommended order' : 'Ordre recommandé'; ?></span>
-            <h2><?php echo $isEn ? 'Progress step by step' : 'Progressez étape par étape'; ?></h2>
+            <span class="eyebrow"><?php echo h($L['parcours']['recommendedOrder']); ?></span>
+            <h2><?php echo h($L['parcours']['progressStepByStep']); ?></h2>
             <p><?php echo $isEn
                 ? 'A learning path is a recommendation. Your trainer can adapt it to your experience, availability and goals.'
-                : 'Un parcours est une recommandation. Votre formateur peut l’adapter à votre expérience, vos disponibilités et vos objectifs.'; ?></p>
+                : 'Un parcours est une recommandation. Votre formateur peut l\'adapter à votre expérience, vos disponibilités et vos objectifs.'; ?></p>
         </div>
 
         <div class="row g-4">
@@ -99,7 +98,7 @@ $paths = elevate_parcours_by_track($track);
                             <?php if ($firstCourse): ?>
                             <a href="/formation/<?php echo h($firstCourse['slug']); ?>" class="btn btn-elevate"><?php echo h($L['parcours']['discover']); ?></a>
                             <?php endif; ?>
-                            <a href="/contact?formation=<?php echo urlencode($firstCourse['slug'] ?? ''); ?>" class="btn btn-elevate-outline"><?php echo $isEn ? 'Ask about this path' : 'Poser une question'; ?></a>
+                            <a href="/contact?formation=<?php echo urlencode($firstCourse['slug'] ?? ''); ?>" class="btn btn-elevate-outline"><?php echo h($L['parcours']['askAboutPath']); ?></a>
                         </div>
                     </div>
                 </article>
@@ -113,10 +112,10 @@ $paths = elevate_parcours_by_track($track);
     <div class="container">
         <div class="cta-band">
             <div>
-                <h2><?php echo $isEn ? 'Not sure where to start?' : 'Vous ne savez pas où commencer ?'; ?></h2>
-                <p><?php echo $isEn ? 'Describe your background and target role. We will recommend a realistic path.' : 'Décrivez votre parcours et votre objectif professionnel. Nous proposerons un parcours réaliste.'; ?></p>
+                <h2><?php echo h($L['parcours']['notSureWhereStart']); ?></h2>
+                <p><?php echo h($L['parcours']['describeBackground']); ?></p>
             </div>
-            <a href="/contact" class="btn btn-elevate btn-lg"><?php echo $isEn ? 'Contact a trainer' : 'Contacter un formateur'; ?></a>
+            <a href="/contact" class="btn btn-elevate btn-lg"><?php echo h($L['parcours']['contactTrainer']); ?></a>
         </div>
     </div>
 </section>

@@ -154,7 +154,7 @@ if (!function_exists('elevate_courses')) {
                 'durationHours' => 6,
                 'labIncluded' => true,
                 'trainerSlug' => 'mr-chami',
-                'image' => null,
+                'image' => '/assets/images/hero-catalogue.jpg',
                 'objectives' => ["Comprendre les nomenclatures", "Créer des gammes", "Gérer les ordres de fabrication", "Planifier les capacités"],
                 'objectivesEn' => ["Understand bills of material", "Create routings", "Manage production orders", "Plan capacities"],
                 'prerequisites' => ["Notions de production industrielle"],
@@ -181,7 +181,7 @@ if (!function_exists('elevate_courses')) {
                 'durationHours' => 4,
                 'labIncluded' => false,
                 'trainerSlug' => 'mr-ivo-babila',
-                'image' => null,
+                'image' => '/assets/images/WhatsApp Image 2026-11-11 at 15.56.36 copy.jpeg',
                 'objectives' => ["Comprendre l'architecture S/4HANA", "Identifier les nouveautés clés", "Situer ECC et S/4HANA", "Comprendre les options de migration"],
                 'objectivesEn' => ["Understand S/4HANA architecture", "Identify key innovations", "Distinguish ECC and S/4HANA", "Understand migration options"],
                 'prerequisites' => ["Connaissance générale des ERP"],
@@ -208,7 +208,7 @@ if (!function_exists('elevate_courses')) {
                 'durationHours' => 3,
                 'labIncluded' => false,
                 'trainerSlug' => 'mr-ivo-babila',
-                'image' => null,
+                'image' => '/assets/images/hero-parcours.jpg',
                 'objectives' => ["Comprendre les principes Fiori", "Naviguer dans le launchpad", "Gérer les rôles et tuiles", "Personnaliser l'expérience utilisateur"],
                 'objectivesEn' => ["Understand Fiori principles", "Navigate the launchpad", "Manage roles and tiles", "Customize the user experience"],
                 'prerequisites' => ["Aucun prérequis technique avancé"],
@@ -235,7 +235,7 @@ if (!function_exists('elevate_courses')) {
                 'durationHours' => 8,
                 'labIncluded' => true,
                 'trainerSlug' => 'mr-ivo-babila',
-                'image' => null,
+                'image' => '/assets/images/hero-certifications.jpg',
                 'objectives' => ["Administrer un système SAP", "Gérer utilisateurs et autorisations", "Organiser les transports", "Superviser les performances"],
                 'objectivesEn' => ["Administer an SAP system", "Manage users and authorizations", "Organize transports", "Monitor performance"],
                 'prerequisites' => ["Bases des systèmes d'exploitation et des bases de données"],
@@ -262,7 +262,7 @@ if (!function_exists('elevate_courses')) {
                 'durationHours' => 6,
                 'labIncluded' => false,
                 'trainerSlug' => 'mr-ivo-babila',
-                'image' => null,
+                'image' => '/assets/images/hero-ibn-group.jpg',
                 'objectives' => ["Comprendre les services BTP", "Intégrer des applications", "Automatiser des processus", "Sécuriser les extensions"],
                 'objectivesEn' => ["Understand BTP services", "Integrate applications", "Automate processes", "Secure extensions"],
                 'prerequisites' => ["Notions de cloud et d'intégration"],
@@ -289,7 +289,7 @@ if (!function_exists('elevate_courses')) {
                 'durationHours' => 5,
                 'labIncluded' => false,
                 'trainerSlug' => 'mr-legima',
-                'image' => null,
+                'image' => '/assets/images/ibn-group-team.jpeg',
                 'objectives' => ["Créer des tableaux de bord", "Modéliser les données", "Analyser les indicateurs", "Partager les rapports"],
                 'objectivesEn' => ["Build dashboards", "Model data", "Analyze KPIs", "Share reports"],
                 'prerequisites' => ["Notions de reporting ou de tableur"],
@@ -316,7 +316,7 @@ if (!function_exists('elevate_courses')) {
                 'durationHours' => 6,
                 'labIncluded' => false,
                 'trainerSlug' => 'mr-legima',
-                'image' => null,
+                'image' => '/assets/images/hero-catalogue.jpg',
                 'objectives' => ["Comprendre l'architecture BI", "Modéliser un entrepôt", "Construire des rapports", "Fiabiliser les données"],
                 'objectivesEn' => ["Understand BI architecture", "Model a data warehouse", "Build reports", "Ensure data quality"],
                 'prerequisites' => ["Notions de bases de données"],
@@ -343,7 +343,7 @@ if (!function_exists('elevate_courses')) {
                 'durationHours' => 5,
                 'labIncluded' => false,
                 'trainerSlug' => 'mr-legima',
-                'image' => null,
+                'image' => '/assets/images/ibn-group-team.jpeg',
                 'objectives' => ["Comprendre les processus RH", "Administrer le personnel", "Gérer les talents", "Suivre les formations"],
                 'objectivesEn' => ["Understand HR processes", "Administer personnel", "Manage talent", "Track training"],
                 'prerequisites' => ["Notions de gestion des ressources humaines"],
@@ -370,7 +370,7 @@ if (!function_exists('elevate_courses')) {
                 'durationHours' => 3,
                 'labIncluded' => false,
                 'trainerSlug' => 'mr-ivo-babila',
-                'image' => null,
+                'image' => '/assets/images/WhatsApp Image 2026-11-11 at 15.56.36 copy.jpeg',
                 'objectives' => ["Comprendre les cas d'usage de l'IA", "Situer Joule dans les processus", "Identifier les limites", "Évaluer la valeur métier"],
                 'objectivesEn' => ["Understand AI use cases", "Position Joule in processes", "Identify limitations", "Assess business value"],
                 'prerequisites' => ["Aucun prérequis technique"],
@@ -451,7 +451,7 @@ if (!function_exists('elevate_courses')) {
                 'durationHours' => 5,
                 'labIncluded' => true,
                 'trainerSlug' => 'mr-chami',
-                'image' => null,
+                'image' => '/assets/images/hero-catalogue.jpg',
                 'objectives' => ["Organiser les emplacements", "Gérer les réceptions et livraisons", "Réaliser les transferts", "Suivre la valorisation"],
                 'objectivesEn' => ["Organize locations", "Manage receipts and deliveries", "Perform transfers", "Track valuation"],
                 'prerequisites' => ["Notions de logistique"],
@@ -478,7 +478,7 @@ if (!function_exists('elevate_courses')) {
                 'durationHours' => 6,
                 'labIncluded' => true,
                 'trainerSlug' => 'mr-chami',
-                'image' => null,
+                'image' => '/assets/images/hero-parcours.jpg',
                 'objectives' => ["Créer des nomenclatures", "Gérer les ordres de fabrication", "Planifier la production", "Contrôler la qualité"],
                 'objectivesEn' => ["Create bills of material", "Manage manufacturing orders", "Plan production", "Control quality"],
                 'prerequisites' => ["Notions de production"],
@@ -505,7 +505,7 @@ if (!function_exists('elevate_courses')) {
                 'durationHours' => 5,
                 'labIncluded' => true,
                 'trainerSlug' => 'mr-legima',
-                'image' => null,
+                'image' => '/assets/images/ibn-group-team.jpeg',
                 'objectives' => ["Gérer les employés et congés", "Suivre le recrutement", "Organiser les projets", "Suivre le temps passé"],
                 'objectivesEn' => ["Manage employees and leave", "Track recruiting", "Organize projects", "Track time spent"],
                 'prerequisites' => ["Notions de gestion d'équipe"],
@@ -559,7 +559,7 @@ if (!function_exists('elevate_courses')) {
                 'durationHours' => 8,
                 'labIncluded' => true,
                 'trainerSlug' => 'mr-ivo-babila',
-                'image' => null,
+                'image' => '/assets/images/hero-certifications.jpg',
                 'objectives' => ["Maîtriser l'ORM Odoo", "Créer des modules Python", "Exposer une API", "Écrire des tests"],
                 'objectivesEn' => ["Master the Odoo ORM", "Create Python modules", "Expose an API", "Write tests"],
                 'prerequisites' => ["Python et SQL"],
@@ -1195,10 +1195,13 @@ if (!function_exists('elevate_course_image')) {
     function elevate_course_image(array $course): ?string
     {
         $image = $course['image'] ?? null;
-        if (!is_string($image) || $image === '') {
-            return null;
+        if (is_string($image) && $image !== '' && is_file(__DIR__ . '/..' . $image)) {
+            return $image;
         }
-        return is_file(__DIR__ . '/..' . $image) ? $image : null;
+        $fallback = (($course['track'] ?? '') === 'odoo')
+            ? '/assets/images/hero-certifications.jpg'
+            : '/assets/images/hero-catalogue.jpg';
+        return is_file(__DIR__ . '/..' . $fallback) ? $fallback : null;
     }
 }
 
