@@ -43,9 +43,28 @@ ELEVATE_DB_PASS = "votre_mot_de_passe_fort"
 APP_URL = "https://votre-domaine.com"
 ELEVATE_ADMIN_USER = "admin"
 ELEVATE_ADMIN_PASSWORD = "votre_mot_de_passe_admin_tres_fort"
+
+; Chatbot EVA / LLM (optionnel, défaut : local)
+ELEVATE_LLM_PROVIDER = "local"
+ELEVATE_CHAT_MAX_MESSAGES = "20"
+OPENAI_API_KEY = ""
+OPENAI_API_BASE = "https://api.openai.com/v1"
+OPENAI_MODEL = "gpt-4o-mini"
+OPENAI_MAX_TOKENS = "1000"
+OPENAI_TEMPERATURE = "0.7"
+ANTHROPIC_API_KEY = ""
+ANTHROPIC_API_BASE = "https://api.anthropic.com/v1"
+ANTHROPIC_MODEL = "claude-3-haiku-20240307"
+ANTHROPIC_MAX_TOKENS = "1000"
+ANTHROPIC_TEMPERATURE = "0.7"
+LOCAL_LLM_API_BASE = "http://localhost:11434/v1"
+LOCAL_LLM_MODEL = "llama3.2"
+LOCAL_LLM_MAX_TOKENS = "1000"
+LOCAL_LLM_TEMPERATURE = "0.7"
 ```
 
-**Important** : Ne jamais commiter ce fichier. Ajoutez-le dans `.gitignore`.
+**Important** : Ne jamais commiter ce fichier. Il est ignoré via `.gitignore`.
+Un modèle sans secret est fourni dans `.env.example` : copiez-le et renseignez uniquement vos valeurs locales.
 
 ### Alternative : Modifier config/database.php directement
 Si vous ne pouvez pas utiliser les variables d'environnement, modifiez `config/database.php` :
@@ -214,8 +233,11 @@ Le `.htaccess` bloque déjà l'accès à :
 3. Vérifier les permissions (644)
 
 ### Langue ne change pas
-1. Vérifier que les sessions fonctionnent (cookies activés)
-2. Vérifier `session.cookie_domain` si sous-domaine
+1. Ouvrir `/?lang=en` : la page doit afficher `<html lang="en">`
+2. Vérifier que le cookie `elevate_lang` est bien posé (HttpOnly, SameSite=Lax)
+3. Vérifier que le cache de l’hébergeur ne sert pas une page FR pour `/?lang=en`
+4. Vérifier que les sessions fonctionnent (cookies activés)
+5. Vérifier `session.cookie_domain` si sous-domaine
 
 ## 9. Commandes utiles (si accès SSH)
 
@@ -229,11 +251,24 @@ php -l pages/accueil.php
 # Vérifier la config PHP
 php -i | grep -E "(pdo_mysql|mbstring|json)"
 
+# Tests de non-régression
+php tests/current_lang_test.php
+php tests/homepage_contrast_test.php
+
 # Vider le cache OPcache si nécessaire
 # (généralement auto sur mutualisé)
 ```
 
-## 10. Support
+## 10. Avant publication
+
+1. Exécuter les tests : `php tests/current_lang_test.php && php tests/homepage_contrast_test.php`
+2. Vérifier la syntaxe de tous les fichiers PHP modifiés
+3. Envoyer aussi `assets/images/hero-africain.svg` et `assets/css/style.css` (correctif de contraste IBN)
+4. Vider le cache de page / OPcache de l’hébergeur après l’upload
+5. Tester `https://votre-domaine/?lang=en`, puis naviguer sans `?lang` : la langue doit rester en anglais
+6. Vérifier que le texte de la section IBN Group est lisible
+
+## 11. Support
 
 - Documentation technique : `README.md`
 - Contact IBN Group : info@ibngroup.cm / +237 690128588
@@ -241,6 +276,6 @@ php -i | grep -E "(pdo_mysql|mbstring|json)"
 
 ---
 
-**Version** : 1.0
+**Version** : 1.1
 **Date** : 2026
 **Plateforme** : ELEVATE By IBN - PHP/MySQL natif
