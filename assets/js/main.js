@@ -30,6 +30,8 @@
         }
 
         var lang = root.getAttribute('data-lang') === 'en' ? 'en' : 'fr';
+        var langUrlFr = root.getAttribute('data-lang-url-fr') || '/?lang=fr';
+        var langUrlEn = root.getAttribute('data-lang-url-en') || '/?lang=en';
         var busy = false;
         var requestSeq = 0;
         var welcomes = {
@@ -176,6 +178,24 @@
                 addMessage('eva', welcome);
             }
             renderSuggestions(quicks[lang]);
+
+            // Reset status text to default
+            var statusText = document.getElementById('chatbot-status-text');
+            if (statusText) {
+                var configured = root.getAttribute('data-llm-configured') === 'true';
+                var providerName = root.getAttribute('data-llm-provider') || 'LLM';
+                if (configured) {
+                    statusText.textContent = lang === 'fr'
+                        ? 'Assistante IA propulsée par ' + providerName
+                        : 'AI assistant powered by ' + providerName;
+                } else {
+                    statusText.textContent = lang === 'fr'
+                        ? 'Assistant en mode de secours — configurez une clé API LLM'
+                        : 'Assistant in fallback mode — configure an LLM API key';
+                    statusText.style.color = '#b36a00';
+                }
+            }
+
             if (panel.classList.contains('is-open')) {
                 input.focus();
             }
@@ -232,6 +252,29 @@
                 addMessage('eva', data.reply);
                 addLinks(data.links);
                 renderSuggestions(data.suggestions);
+
+                // Show provider/fallback indicator if available
+                if (data.fallback) {
+                    var statusText = document.getElementById('chatbot-status-text');
+                    if (statusText) {
+                        var providerName = root.getAttribute('data-llm-provider') || 'LLM';
+                        var msg = lang === 'fr'
+                            ? 'Mode de secours — ' + providerName + ' non configuré. Réponses prédéfinies.'
+                            : 'Fallback mode — ' + providerName + ' not configured. Predefined responses.';
+                        statusText.textContent = msg;
+                        statusText.style.color = '#b36a00';
+                    }
+                } else if (data.provider) {
+                    var statusText = document.getElementById('chatbot-status-text');
+                    if (statusText) {
+                        var modelInfo = data.model ? ' (' + data.model + ')' : '';
+                        var msg = lang === 'fr'
+                            ? 'Propulsé par ' + data.provider + modelInfo
+                            : 'Powered by ' + data.provider + modelInfo;
+                        statusText.textContent = msg;
+                        statusText.style.color = '';
+                    }
+                }
             }).catch(function () {
                 if (sequence !== requestSeq) {
                     return;
@@ -258,10 +301,9 @@
             resetConversation();
         });
         langBtn.addEventListener('click', function () {
-            lang = lang === 'fr' ? 'en' : 'fr';
-            root.setAttribute('data-lang', lang);
-            langBtn.textContent = lang === 'en' ? 'EN' : 'FR';
-            resetConversation();
+            var targetLang = lang === 'fr' ? 'en' : 'fr';
+            var targetUrl = targetLang === 'en' ? langUrlEn : langUrlFr;
+            window.location.href = targetUrl;
         });
         form.addEventListener('submit', function (event) {
             event.preventDefault();

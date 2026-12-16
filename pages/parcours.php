@@ -38,9 +38,7 @@ $paths = elevate_parcours_by_track($track);
         <div class="section-heading">
             <span class="eyebrow"><?php echo h($L['parcours']['recommendedOrder']); ?></span>
             <h2><?php echo h($L['parcours']['progressStepByStep']); ?></h2>
-            <p><?php echo $isEn
-                ? 'A learning path is a recommendation. Your trainer can adapt it to your experience, availability and goals.'
-                : 'Un parcours est une recommandation. Votre formateur peut l\'adapter à votre expérience, vos disponibilités et vos objectifs.'; ?></p>
+            <p><?php echo h($L['parcours']['pathRecommendation']); ?></p>
         </div>
 
         <div class="row g-4">

@@ -1208,10 +1208,8 @@ if (!function_exists('elevate_course_image')) {
 if (!function_exists('elevate_track_label')) {
     function elevate_track_label(string $track, string $lang): string
     {
-        if ($track === 'odoo') {
-            return $lang === 'en' ? 'Odoo Training' : 'Formation Odoo';
-        }
-        return $lang === 'en' ? 'SAP Training' : 'Formation SAP';
+        $trackLabels = load_lang($lang)['track'] ?? [];
+        return $trackLabels[$track] ?? ($track === 'odoo' ? 'Odoo Training' : 'SAP Training');
     }
 }
 

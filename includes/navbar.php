@@ -8,17 +8,17 @@ $sapItems = [
     ['label' => $L['nav']['parcours'], 'href' => '/sap/parcours'],
     ['label' => $L['nav']['formateurs'], 'href' => '/sap/formateurs'],
     ['label' => $L['nav']['certifications'], 'href' => '/sap/certifications'],
-    ['label' => $lang === 'en' ? 'Mock exams' : 'Examens blancs', 'href' => '/sap/evaluation'],
+    ['label' => $L['nav']['exams'], 'href' => '/sap/evaluation'],
 ];
 $odooItems = [
     ['label' => $L['nav']['catalogue'], 'href' => '/odoo/catalogue'],
     ['label' => $L['nav']['parcours'], 'href' => '/odoo/parcours'],
     ['label' => $L['nav']['formateurs'], 'href' => '/odoo/formateurs'],
     ['label' => $L['nav']['certifications'], 'href' => '/odoo/certifications'],
-    ['label' => $lang === 'en' ? 'Mock exams' : 'Examens blancs', 'href' => '/odoo/evaluation'],
+    ['label' => $L['nav']['exams'], 'href' => '/odoo/evaluation'],
 ];
 ?>
-<nav class="navbar navbar-expand-lg navbar-dark elevate-navbar sticky-top" aria-label="<?php echo $lang === 'en' ? 'Main navigation' : 'Navigation principale'; ?>">
+<nav class="navbar navbar-expand-lg navbar-dark elevate-navbar sticky-top" aria-label="<?php echo h($L['common']['mainNavigation']); ?>">
     <div class="container">
         <a class="navbar-brand elevate-brand" href="/" aria-label="<?php echo h($appName); ?>">
             <img src="/assets/images/ibn-logo.png" alt="IBN Group" class="elevate-brand-logo" aria-hidden="true">
@@ -27,7 +27,7 @@ $odooItems = [
                 <small>BY IBN</small>
             </span>
         </a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="<?php echo $lang === 'en' ? 'Toggle navigation' : 'Ouvrir le menu'; ?>">
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="<?php echo h($L['common']['toggleNavigation']); ?>">
             <span class="navbar-toggler-icon"></span>
         </button>
         <div class="collapse navbar-collapse" id="mainNav">
@@ -69,7 +69,7 @@ $odooItems = [
                     <a href="<?php echo h(lang_url('en')); ?>" class="<?php echo $lang === 'en' ? 'active' : ''; ?>" lang="en">EN</a>
                 </div>
                 <a class="btn btn-sm btn-elevate-outline" href="/contact">
-                    <?php echo $lang === 'en' ? 'Talk to us' : 'Nous contacter'; ?>
+                    <?php echo h($L['common']['talkToUs']); ?>
                 </a>
             </div>
         </div>

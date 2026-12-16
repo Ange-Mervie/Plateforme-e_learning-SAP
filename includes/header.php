@@ -23,8 +23,7 @@ if (isset($pageTitle) && $pageTitle !== '' && $pageTitle !== $appName) {
 }
 $pageDescription = $pageDescription ?? ($lang === 'en'
     ? 'ELEVATE By IBN: practical SAP and Odoo training, business cases, learning paths and mock exams.'
-    : 'ELEVATE By IBN : formations pratiques SAP et Odoo, cas métier, parcours et examens blancs.');
-$bodyClass = $bodyClass ?? '';
+    : 'ELEVATE By IBN : formations pratiques SAP et Odoo, cas métier, parcours et examens blancs.');$bodyClass = $bodyClass ?? '';
 ?>
 <!DOCTYPE html>
 <html lang="<?php echo h($lang); ?>">
@@ -43,6 +42,6 @@ $bodyClass = $bodyClass ?? '';
     <link rel="stylesheet" href="/assets/css/style.css">
 </head>
 <body class="<?php echo h($bodyClass); ?>">
-    <a class="skip-link" href="#main-content"><?php echo $lang === 'en' ? 'Skip to content' : 'Aller au contenu'; ?></a>
+    <a class="skip-link" href="#main-content"><?php echo h($L['common']['skipLink']); ?></a>
     <?php require __DIR__ . '/navbar.php'; ?>
     <main id="main-content">

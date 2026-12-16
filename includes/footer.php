@@ -28,8 +28,8 @@ $ibnLinkedin = $app['ibn_linkedin'] ?? 'https://www.linkedin.com/in/ibn-group-75
                 <div class="col-6 col-lg-2">
                     <h2 class="footer-heading"><?php echo h($L['footer']['platform']); ?></h2>
                     <ul class="footer-links">
-                        <li><a href="/sap/catalogue"><?php echo $lang === 'en' ? 'SAP catalog' : 'Catalogue SAP'; ?></a></li>
-                        <li><a href="/odoo/catalogue"><?php echo $lang === 'en' ? 'Odoo catalog' : 'Catalogue Odoo'; ?></a></li>
+                        <li><a href="/sap/catalogue"><?php echo h($L['footer']['sapCatalog']); ?></a></li>
+                        <li><a href="/odoo/catalogue"><?php echo h($L['footer']['odooCatalog']); ?></a></li>
                         <li><a href="/parcours"><?php echo h($L['nav']['parcours']); ?></a></li>
                         <li><a href="/formateurs"><?php echo h($L['nav']['formateurs']); ?></a></li>
                     </ul>
@@ -38,7 +38,7 @@ $ibnLinkedin = $app['ibn_linkedin'] ?? 'https://www.linkedin.com/in/ibn-group-75
                     <h2 class="footer-heading"><?php echo h($L['footer']['resources']); ?></h2>
                     <ul class="footer-links">
                         <li><a href="/certifications"><?php echo h($L['nav']['certifications']); ?></a></li>
-                        <li><a href="/evaluation"><?php echo $lang === 'en' ? 'Mock exams' : 'Examens blancs'; ?></a></li>
+                        <li><a href="/evaluation"><?php echo h($L['footer']['mockExams']); ?></a></li>
                         <li><a href="/contact"><?php echo h($L['nav']['contact']); ?></a></li>
                     </ul>
                 </div>
@@ -58,8 +58,8 @@ $ibnLinkedin = $app['ibn_linkedin'] ?? 'https://www.linkedin.com/in/ibn-group-75
                 </div>
             </div>
             <div class="footer-bottom d-flex flex-column flex-md-row justify-content-between gap-2 py-3">
-                <p class="mb-0">© <?php echo h($footerYear); ?> ELEVATE By IBN. <?php echo $lang === 'en' ? 'All rights reserved.' : 'Tous droits réservés.'; ?></p>
-                <p class="mb-0"><?php echo $lang === 'en' ? 'Powered by IBN Group' : 'Propulsé par IBN Group'; ?></p>
+                <p class="mb-0">© <?php echo h($footerYear); ?> ELEVATE By IBN. <?php echo h($L['footer']['allRightsReserved']); ?></p>
+                <p class="mb-0"><?php echo h($L['footer']['poweredBy']); ?></p>
             </div>
         </div>
     </footer>

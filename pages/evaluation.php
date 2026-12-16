@@ -18,9 +18,7 @@ $invalidModule = $moduleSlug !== '' && !$exam;
 $pageTitle = $exam
     ? (($isEn ? $exam['titleEn'] : $exam['title']) . ' · ' . $L['evaluation']['pageTitleMockExam'])
     : $L['evaluation']['pageTitleList'];
-$pageDescription = $isEn
-    ? 'Free SAP and Odoo mock exams with immediate correction and explanations.'
-    : 'Examens blancs SAP et Odoo gratuits avec correction immédiate et explications.';
+$pageDescription = $L['evaluation']['pageDescription'];
 require_once __DIR__ . '/../includes/header.php';
 
 $submitted = $_SERVER['REQUEST_METHOD'] === 'POST' && $exam && $questions;
@@ -55,9 +53,7 @@ $examUrl = $exam ? '/evaluation?module=' . urlencode($exam['slug']) . '&track=' 
         </nav>
         <span class="eyebrow eyebrow-light"><?php echo h($L['evaluation']['eyebrow']); ?></span>
         <h1><?php echo $exam ? h($isEn ? $exam['titleEn'] : $exam['title']) : h($L['evaluation']['chooseExam']); ?></h1>
-        <p><?php echo $isEn
-            ? 'Practice questions are corrected immediately. They are not official certification exams.'
-            : 'Les questions d\'entraînement sont corrigées immédiatement. Il ne s\'agit pas d\'examens de certification officiels.'; ?></p>
+        <p><?php echo h($L['evaluation']['practiceNote']); ?></p>
 </div>
 </section>
 
@@ -140,9 +136,7 @@ $examUrl = $exam ? '/evaluation?module=' . urlencode($exam['slug']) . '&track=' 
         <div class="quiz-layout">
             <aside class="quiz-sidebar">
                 <h2><?php echo h($exam['module']); ?></h2>
-                <p><?php echo $isEn
-                    ? 'Answer every question, then submit to see your score and explanations.'
-                    : 'Répondez à toutes les questions, puis validez pour voir votre score et les explications.'; ?></p>
+                <p><?php echo h($L['evaluation']['quizNote']); ?></p>
                 <dl>
                     <div><dt><?php echo h($L['evaluation']['questionsLabel']); ?></dt><dd><?php echo h((string) count($questions)); ?></dd></div>
                     <div><dt><?php echo h($L['evaluation']['suggestedTime']); ?></dt><dd><?php echo h((string) $exam['minutes']); ?> min</dd></div>
