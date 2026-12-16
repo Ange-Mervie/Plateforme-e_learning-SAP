@@ -8,6 +8,29 @@
 - Extensions PHP : PDO, pdo_mysql, mbstring, json, session, filter
 - mod_rewrite activé (Apache)
 
+## Séparation des domaines (important)
+
+État observé avant correction :
+- `ibngroup.cm` et `www.ibngroup.cm` pointent vers `66.29.146.46` et affichent actuellement ELEVATE.
+- `elearning.ibngroup.cm` n’existe pas encore dans le DNS.
+
+Cela signifie que la plateforme a été envoyée dans la racine du site entreprise. La correction se fait dans cPanel/DNS, pas dans le code PHP :
+
+1. Restaurer les fichiers du site entreprise dans `/public_html` (cPanel > Backups ou dépôt du site entreprise).
+2. Supprimer de `/public_html` les fichiers ELEVATE qui ont remplacé le site entreprise.
+3. cPanel > Subdomains : créer `elearning` avec comme Document Root `/public_html/elearning`.
+4. Uploader toute la plateforme ELEVATE dans `/public_html/elearning` (et non dans `/public_html`).
+5. Vérifier que le DNS contient bien l’entrée `elearning` (générée automatiquement par cPanel) : `nslookup elearning.ibngroup.cm`.
+6. Tester : `https://ibngroup.cm` affiche le site entreprise, `https://elearning.ibngroup.cm` affiche ELEVATE.
+
+Ne jamais faire pointer le domaine racine et le sous-domaine vers le même dossier.
+
+Pour Vercel plus tard :
+- N’ajouter que `elearning.ibngroup.cm` au projet Vercel.
+- Laisser `ibngroup.cm` et `www.ibngroup.cm` chez l’hébergeur du site entreprise.
+- DNS du sous-domaine : CNAME `elearning` -> `cname.vercel-dns.com`.
+- L’application PHP actuelle ne peut pas être exécutée telle quelle sur Vercel ; utiliser la version Next.js archivée ou conserver l’hébergement PHP.
+
 ## 1. Configuration de la base de données
 
 ### Via cPanel > MySQL Databases
@@ -276,6 +299,6 @@ php tests/homepage_contrast_test.php
 
 ---
 
-**Version** : 1.1
+**Version** : 1.2
 **Date** : 2026
 **Plateforme** : ELEVATE By IBN - PHP/MySQL natif
