@@ -101,6 +101,29 @@ if (!function_exists('redirect')) {
     }
 }
 
+if (!function_exists('remember_lang')) {
+    function remember_lang(string $lang): void
+    {
+        if (!in_array($lang, ['fr', 'en'], true)) {
+            return;
+        }
+        $_COOKIE['elevate_lang'] = $lang;
+        static $sent = [];
+        if (isset($sent[$lang]) || headers_sent()) {
+            return;
+        }
+        setcookie('elevate_lang', $lang, [
+            'expires' => time() + 60 * 60 * 24 * 365,
+            'path' => '/',
+            'domain' => '',
+            'secure' => !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off',
+            'httponly' => true,
+            'samesite' => 'Lax',
+        ]);
+        $sent[$lang] = true;
+    }
+}
+
 if (!function_exists('current_lang')) {
     function current_lang(): string
     {
@@ -109,10 +132,16 @@ if (!function_exists('current_lang')) {
         }
         if (isset($_GET['lang']) && in_array($_GET['lang'], ['fr', 'en'], true)) {
             $_SESSION['lang'] = $_GET['lang'];
+            remember_lang($_GET['lang']);
         }
-        return isset($_SESSION['lang']) && in_array($_SESSION['lang'], ['fr', 'en'], true)
-            ? $_SESSION['lang']
-            : 'fr';
+        if (isset($_SESSION['lang']) && in_array($_SESSION['lang'], ['fr', 'en'], true)) {
+            return $_SESSION['lang'];
+        }
+        if (isset($_COOKIE['elevate_lang']) && in_array($_COOKIE['elevate_lang'], ['fr', 'en'], true)) {
+            $_SESSION['lang'] = $_COOKIE['elevate_lang'];
+            return $_SESSION['lang'];
+        }
+        return 'fr';
     }
 }
 
@@ -124,6 +153,7 @@ if (!function_exists('set_lang')) {
         }
         if (in_array($lang, ['fr', 'en'], true)) {
             $_SESSION['lang'] = $lang;
+            remember_lang($lang);
         }
     }
 }
