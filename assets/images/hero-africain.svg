@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="heroGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#e3f2fd;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#bbdefb;stop-opacity:1" />
+    </linearGradient>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="8" />
+      <feOffset dx="4" dy="8" result="offsetblur" />
+      <feComponentTransfer>
+        <feFuncA type="linear" slope="0.3" />
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+  <!-- Background: modern classroom -->
+  <rect width="1200" height="800" fill="#ffffff" />
+  <!-- Floor -->
+  <rect x="0" y="620" width="1200" height="180" fill="#f8f9fa" />
+  <!-- Back wall with windows -->
+  <rect x="0" y="0" width="1200" height="420" fill="#e8f5e9" />
+  <rect x="100" y="40" width="140" height="220" fill="#c8e6c9" />
+  <rect x="280" y="40" width="140" height="220" fill="#c8e6c9" />
+  <rect x="460" y="40" width="140" height="220" fill="#c8e6c9" />
+  <rect x="640" y="40" width="140" height="220" fill="#c8e6c9" />
+  <rect x="820" y="40" width="140" height="220" fill="#c8e6c9" />
+  <rect x="1000" y="40" width="100" height="220" fill="#c8e6c9" />
+  <!-- Whiteboard -->
+  <rect x="300" y="280" width="400" height="140" fill="#ffffff" stroke="#bdbdbd" stroke-width="2" />
+  <!-- Desks and computers -->
+  <rect x="80" y="460" width="260" height="120" fill="#ffffff" stroke="#e0e0e0" stroke-width="1" />
+  <rect x="120" y="470" width="60" height="40" fill="#37474f" />
+  <rect x="130" y="475" width="40" height="30" fill="#212121" />
+  <rect x="130" y="505" width="40" height="25" fill="#424242" />
+
+  <rect x="380" y="460" width="260" height="120" fill="#ffffff" stroke="#e0e0e0" stroke-width="1" />
+  <rect x="420" y="470" width="60" height="40" fill="#37474f" />
+  <rect x="430" y="475" width="40" height="30" fill="#212121" />
+  <rect x="430" y="505" width="40" height="25" fill="#424242" />
+
+  <rect x="680" y="460" width="260" height="120" fill="#ffffff" stroke="#e0e0e0" stroke-width="1" />
+  <rect x="720" y="470" width="60" height="40" fill="#37474f" />
+  <rect x="730" y="475" width="40" height="30" fill="#212121" />
+  <rect x="730" y="505" width="40" height="25" fill="#424242" />
+
+  <rect x="980" y="460" width="180" height="120" fill="#ffffff" stroke="#e0e0e0" stroke-width="1" />
+  <rect x="1020" y="470" width="60" height="40" fill="#37474f" />
+  <rect x="1030" y="475" width="40" height="30" fill="#212121" />
+  <rect x="1030" y="505" width="40" height="25" fill="#424242" />
+
+  <!-- Children - Girl 1 (left desk) -->
+  <g filter="url(#softShadow)">
+    <circle cx="210" cy="410" r="40" fill="#d18b5f" />
+    <circle cx="210" cy="410" r="32" fill="#d18b5f" />
+    <ellipse cx="200" cy="400" rx="8" ry="6" fill="#3e2723" />
+    <ellipse cx="220" cy="400" rx="8" ry="6" fill="#3e2723" />
+    <path d="M200 415 Q210 420 220 415" stroke="#3e2723" stroke-width="2" fill="none" />
+    <circle cx="205" cy="435" r="18" fill="#3e2723" />
+    <path d="M195 435 Q210 450 225 435" stroke="#bf360c" stroke-width="3" fill="none" stroke-linecap="round" />
+    <path d="M210 450 Q210 480 190 500 L190 560 Q185 580 180 600 L180 620" fill="none" stroke="#bf360c" stroke-width="6" stroke-linecap="round" />
+    <rect x="175" y="520" width="30" height="100" fill="#4e342e" />
+    <rect x="185" y="540" width="10" height="80" fill="#3e2723" />
+  </g>
+
+  <!-- Children - Boy 1 (left-middle desk) -->
+  <g filter="url(#softShadow)">
+    <circle cx="510" cy="410" r="40" fill="#a57754" />
+    <circle cx="510" cy="410" r="32" fill="#a57754" />
+    <ellipse cx="500" cy="400" rx="8" ry="6" fill="#212121" />
+    <ellipse cx="520" cy="400" rx="8" ry="6" fill="#212121" />
+    <path d="M500 415 Q510 420 520 415" stroke="#212121" stroke-width="2" fill="none" />
+    <circle cx="505" cy="435" r="18" fill="#3e2723" />
+    <path d="M510 450 Q510 480 530 500 L530 560 Q535 580 540 600 L540 620" fill="none" stroke="#1565c0" stroke-width="6" stroke-linecap="round" />
+    <rect x="535" y="520" width="30" height="100" fill="#37474f" />
+    <rect x="545" y="540" width="10" height="80" fill="#263238" />
+  </g>
+
+  <!-- Children - Girl 2 (right-middle desk) -->
+  <g filter="url(#softShadow)">
+    <circle cx="810" cy="410" r="40" fill="#d18b5f" />
+    <circle cx="810" cy="410" r="32" fill="#d18b5f" />
+    <ellipse cx="800" cy="400" rx="8" ry="6" fill="#3e2723" />
+    <ellipse cx="820" cy="400" rx="8" ry="6" fill="#3e2723" />
+    <path d="M800 415 Q810 420 820 415" stroke="#3e2723" stroke-width="2" fill="none" />
+    <circle cx="805" cy="435" r="18" fill="#3e2723" />
+    <path d="M810 450 Q810 480 790 500 L790 560 Q785 580 780 600 L780 620" fill="none" stroke="#7b1fa2" stroke-width="6" stroke-linecap="round" />
+    <rect x="775" y="520" width="30" height="100" fill="#6a1b9a" />
+    <rect x="785" y="540" width="10" height="80" fill="#4a148c" />
+  </g>
+
+  <!-- Children - Boy 2 (right desk) -->
+  <g filter="url(#softShadow)">
+    <circle cx="1090" cy="410" r="40" fill="#a57754" />
+    <circle cx="1090" cy="410" r="32" fill="#a57754" />
+    <ellipse cx="1080" cy="400" rx="8" ry="6" fill="#212121" />
+    <ellipse cx="1100" cy="400" rx="8" ry="6" fill="#212121" />
+    <path d="M1080 415 Q1090 420 1100 415" stroke="#212121" stroke-width="2" fill="none" />
+    <circle cx="1085" cy="435" r="18" fill="#3e2723" />
+    <path d="M1090 450 Q1090 480 1110 500 L1110 560 Q1115 580 1120 600 L1120 620" fill="none" stroke="#1565c0" stroke-width="6" stroke-linecap="round" />
+    <rect x="1115" y="520" width="30" height="100" fill="#37474f" />
+    <rect x="1125" y="540" width="10" height="80" fill="#263238" />
+  </g>
+
+  <!-- Teacher figure (back right) -->
+  <g filter="url(#softShadow)">
+    <circle cx="950" cy="280" r="45" fill="#d18b5f" />
+    <circle cx="950" cy="280" r="36" fill="#d18b5f" />
+    <ellipse cx="940" cy="270" rx="9" ry="7" fill="#3e2723" />
+    <ellipse cx="960" cy="270" rx="9" ry="7" fill="#3e2723" />
+    <path d="M940 285 Q950 290 960 285" stroke="#3e2723" stroke-width="2" fill="none" />
+    <circle cx="945" cy="300" r="20" fill="#3e2723" />
+    <path d="M950 320 Q950 340 930 350 L930 420" fill="none" stroke="#4e342e" stroke-width="7" stroke-linecap="round" />
+    <rect x="925" y="350" width="30" height="70" fill="#5d4037" />
+    <rect x="935" y="370" width="10" height="50" fill="#4e342e" />
+  </g>
+
+  <!-- Decorative elements: books, plants -->
+  <rect x="80" y="590" width="30" height="20" fill="#ff7043" />
+  <rect x="120" y="590" width="30" height="15" fill="#4caf50" />
+  <rect x="380" y="590" width="30" height="20" fill="#ff7043" />
+  <rect x="420" y="590" width="30" height="15" fill="#4caf50" />
+  <rect x="680" y="590" width="30" height="20" fill="#ff7043" />
+  <rect x="720" y="590" width="30" height="15" fill="#4caf50" />
+  <rect x="980" y="590" width="30" height="20" fill="#ff7043" />
+  <rect x="1020" y="590" width="30" height="15" fill="#4caf50" />
+
+  <!-- Light rays -->
+  <linearGradient id="lightGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+    <stop offset="0%" style="stop-color:#ffffff;stop-opacity:0.4" />
+    <stop offset="100%" style="stop-color:#ffffff;stop-opacity:0" />
+  </linearGradient>
+  <rect x="150" y="0" width="60" height="420" fill="url(#lightGrad)" opacity="0.3" />
+  <rect x="750" y="0" width="60" height="420" fill="url(#lightGrad)" opacity="0.3" />
+
+  <!-- Subtle pattern overlay -->
+  <pattern id="dotPattern" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
+    <circle cx="20" cy="20" r="1" fill="#bdbdbd" opacity="0.3" />
+  </pattern>
+  <rect width="1200" height="800" fill="url(#dotPattern)" />
+</svg>

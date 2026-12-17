@@ -1,0 +1,2 @@
+-- Donnees initiales ELEVATE By IBN
+-- Aucun contenu reel ne doit etre insere sans validation IBN Group.
